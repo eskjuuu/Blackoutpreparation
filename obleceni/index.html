@@ -109,7 +109,7 @@ section h2{font-size:clamp(32px,5vw,54px);margin-bottom:10px}
 .panel .price{font-size:22px;font-weight:700;margin:4px 0 2px}
 .panel .desc{color:color-mix(in srgb,var(--bg) 70%,transparent);font-size:14px;margin:6px 0 16px}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;opacity:.7;margin:16px 0 8px;display:flex;justify-content:space-between}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .thumbs button{border:2px solid transparent;border-radius:14px;padding:0;overflow:hidden;background:#2a2a2a;aspect-ratio:1}
 .thumbs button[aria-pressed="true"]{border-color:var(--pop)}
 .thumbs canvas{width:100%;height:100%;display:block}
@@ -137,6 +137,11 @@ section h2{font-size:clamp(32px,5vw,54px);margin-bottom:10px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
 .card .img{position:relative;aspect-ratio:4/5;background:var(--bg)}
 .card .img canvas{width:100%;height:100%;display:block}
+.card.featured{grid-column:span 2;grid-row:span 2}
+.card.featured .img{aspect-ratio:auto;flex:1;min-height:300px}
+.card.featured .img canvas{position:absolute;inset:0}
+.card.featured .body{flex:0 0 auto}
+.card.featured h3{font-size:22px}
 .card .tag{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 9px;border-radius:999px}
 .card .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card h3{font-family:Inter;font-weight:700;font-size:16px;letter-spacing:0}
@@ -201,7 +206,7 @@ dialog input,dialog select,dialog textarea{width:100%;padding:11px 12px;border:1
 <main>
   <section class="wrap hero">
     <div>
-      <div class="badge"><i>✦</i> Nové: virtuální zkušební kabinka</div>
+      <div class="badge"><i>✦</i> Novinka: Mikina Úkryt – schovej se v ní celý</div>
       <h1>Zkus si to<br><em>dřív</em>, než si<br>to koupíš.</h1>
       <p class="lead">Zapni kameru nebo nahraj fotku a oblečení se ti „oblékne“ na tělo v reálném čase. Uvidíš, jak ti sedí, doporučíme velikost – a teprve pak kupuješ.</p>
       <div class="cta-row">
@@ -249,6 +254,7 @@ dialog input,dialog select,dialog textarea{width:100%;padding:11px 12px;border:1
           <p class="desc" id="pDesc"></p>
           <div class="label"><span>Kolekce</span><span id="pIndex">1 / 8</span></div>
           <div class="thumbs" id="thumbs"></div>
+          <button class="btn ghost small" id="hoodBtn" style="margin-top:14px;width:100%">🫥 Sundat kapuci</button>
           <div class="label"><span>Velikost</span><span>✓ = doporučená</span></div>
           <div class="sizes" id="sizes"></div>
           <div class="fit"><div style="min-width:120px"><b id="fitLabel">Akorát</b><span id="fitNote" style="opacity:.75;font-size:13px">sedí volně v ramenou</span></div><div class="meter"><i id="fitDot" style="left:52%"></i></div></div>
@@ -312,6 +318,9 @@ dialog input,dialog select,dialog textarea{width:100%;padding:11px 12px;border:1
 const SHOP = { name:'VLNA', email:'objednavky@vlna-obleceni.cz', shipping:89, freeShippingFrom:1500, cod:39 };
 
 const PRODUCTS = [
+  { id:'ukryt',    name:'Mikina Úkryt',      price:1890, type:'hoodie',  color:'#2a2b31', dark:'#18191d', accent:'#c8ff3d', pattern:'none',
+    bigHood:true, oversize:1.14, tag:'Novinka č. 1',
+    desc:'Extrémně oversize mikina s obří kapucí, do které se schováš celý – vidět ti bude jen kus obličeje. 520 g počesaná bavlna, dvouvrstvá kapuce s tvarovatelným lemem, prodloužené rukávy s otvorem na palec a kapsa se zipem na telefon. Až toho bude moc, nasaď kapuci a zmiz.' },
   { id:'vlna',     name:'Svetr Vlna',        price:1490, type:'sweater', color:'#1d3fd6', dark:'#142c9e', accent:'#f6f3ea', pattern:'wave',
     tag:'Bestseller', desc:'Hrubě pletený oversize svetr s ručně vyšívanou vlnovkou. 100 % merino, nekouše.' },
   { id:'grafit',   name:'Mikina Grafit',     price:1290, type:'hoodie',  color:'#55585e', dark:'#3b3d42', accent:'#d7d7d7', pattern:'none',
@@ -354,7 +363,8 @@ function smoothCurve(c, pts){
 }
 
 // P = {ls,le,lw,lh, rs,re,rw,rh} – body na obrazovce (l = vlevo na obrazovce)
-function drawGarment(ctx, P, g, f=1){
+function drawGarment(ctx, P, g, f=1, hoodUp=false){
+  f *= (g.oversize||1);
   const o = {x:(P.ls.x+P.rs.x)/2, y:(P.ls.y+P.rs.y)/2};
   const u = {x:(P.rs.x-P.ls.x)/2, y:(P.rs.y-P.ls.y)/2};
   const s = Math.hypot(u.x,u.y); if(!(s > 3)) return;
@@ -367,7 +377,7 @@ function drawGarment(ctx, P, g, f=1){
   const L = clamp(vl/s, 1.6, 4.2);
   const hipHalf = clamp(dist(P.lh,P.rh)/2/s, .55, 1.3);
   const t = g.type;
-  const Lh = L * (t==='tee'?1.02 : t==='jacket'?1.04 : 1.1) * (1+(f-1)*.5);
+  const Lh = L * (t==='tee'?1.02 : t==='jacket'?1.04 : 1.1) * (1+(f-1)*.5) * (g.bigHood?1.08:1);
   const sw = 1.2*f, aw = 1.1*f, hw = Math.max(1.0, hipHalf*1.25)*f*(t==='jacket'?.98:1);
   const neckD = t==='jacket' ? -.12 : t==='hoodie' ? .12 : .06;
 
@@ -387,10 +397,11 @@ function drawGarment(ctx, P, g, f=1){
   };
 
   // kapuce za krkem
-  if(t==='hoodie'){
-    local(); ctx.lineCap='round'; ctx.strokeStyle=g.dark; ctx.lineWidth=.34;
-    ctx.beginPath(); ctx.moveTo(-.62,-.08); ctx.quadraticCurveTo(-.62,-.5,-.26,-.42); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(.62,-.08); ctx.quadraticCurveTo(.62,-.5,.26,-.42); ctx.stroke();
+  if(t==='hoodie' && !(g.bigHood && hoodUp && P.head)){
+    const hk = g.bigHood ? 1.7 : 1;
+    local(); ctx.lineCap='round'; ctx.strokeStyle=g.dark; ctx.lineWidth=.34*hk;
+    ctx.beginPath(); ctx.moveTo(-.62*hk,-.08); ctx.quadraticCurveTo(-.62*hk,-.5*hk,-.26,-.42*hk); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(.62*hk,-.08); ctx.quadraticCurveTo(.62*hk,-.5*hk,.26,-.42*hk); ctx.stroke();
     ctx.restore();
   }
 
@@ -487,7 +498,7 @@ function drawGarment(ctx, P, g, f=1){
       ctx.strokeStyle=g.dark; ctx.lineWidth=2; ctx.stroke();
       return;
     }
-    const end = {x: wr.x+(wr.x-el.x)*.04, y: wr.y+(wr.y-el.y)*.04};
+    const ext = g.bigHood ? .2 : .04; const end = {x: wr.x+(wr.x-el.x)*ext, y: wr.y+(wr.y-el.y)*ext};
     ctx.beginPath(); ctx.moveTo(st.x,st.y); ctx.lineTo(el.x,el.y);
     ctx.strokeStyle='rgba(0,0,0,.25)'; ctx.lineWidth=w1+2; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(el.x,el.y); ctx.lineTo(end.x,end.y); ctx.lineWidth=w2+2; ctx.stroke();
@@ -511,6 +522,50 @@ function drawGarment(ctx, P, g, f=1){
   arm(P.ls,P.le,P.lw); arm(P.rs,P.re,P.rw);
 }
 
+// obří kapuce nasazená na hlavě; head = {x,y,r,a}
+function drawHood(ctx, P, g, f=1, lining=false){
+  const h = P.head; if(!h || !g.bigHood) return;
+  const k = (g.oversize||1)*f;
+  ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(h.a||0); ctx.scale(h.r, h.r);
+  const outer = c => {
+    c.moveTo(-1.0, 2.45);
+    c.bezierCurveTo(-1.7*k, 2.5, -2.35*k, 2.9, -2.6*k, 3.2);
+    c.bezierCurveTo(-2.3*k, 1.6, -2.25*k, -1.1*k, -1.15*k, -1.8*k);
+    c.quadraticCurveTo(0, -2.45*k, 1.15*k, -1.8*k);
+    c.bezierCurveTo(2.25*k, -1.1*k, 2.3*k, 1.6, 2.6*k, 3.2);
+    c.bezierCurveTo(2.35*k, 2.9, 1.7*k, 2.5, 1.0, 2.45);
+    c.quadraticCurveTo(0, 2.3, -1.0, 2.45);
+  };
+  const hole = c => { c.ellipse(0, .22, .8, 1.02, 0, 0, Math.PI*2); };
+  // vnější kapuce
+  ctx.beginPath(); outer(ctx); hole(ctx);
+  ctx.fillStyle = g.color; ctx.fill('evenodd');
+  ctx.save(); ctx.beginPath(); outer(ctx); hole(ctx); ctx.clip('evenodd');
+  const gr = ctx.createRadialGradient(-.6,-1.1,.2, 0,-.2,2.6*k);
+  gr.addColorStop(0,'rgba(255,255,255,.12)'); gr.addColorStop(.7,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,.25)');
+  ctx.fillStyle = gr; ctx.fillRect(-4,-4,8,8);
+  ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=.06; // šev uprostřed
+  ctx.beginPath(); ctx.moveTo(0,-2.35*k); ctx.quadraticCurveTo(.05,-1.6,0,-.8); ctx.stroke();
+  ctx.strokeStyle='rgba(0,0,0,.28)'; ctx.lineWidth=.07; // záhyby látky
+  ctx.beginPath(); ctx.moveTo(-1.35,1.5); ctx.quadraticCurveTo(-1.6*k,2.3,-2.1*k,2.85); ctx.moveTo(1.35,1.5); ctx.quadraticCurveTo(1.6*k,2.3,2.1*k,2.85); ctx.stroke();
+  ctx.restore();
+  // podšívka viditelná uvnitř
+  if(lining){ ctx.beginPath(); hole(ctx); ctx.fillStyle='#0c0c0f'; ctx.fill(); }
+  // stín v obličeji – schovaný
+  ctx.save(); ctx.beginPath(); hole(ctx); ctx.clip();
+  const sh = ctx.createRadialGradient(0,.35,.35, 0,.22,1.05);
+  sh.addColorStop(0,'rgba(0,0,0,0)'); sh.addColorStop(.7,'rgba(0,0,0,.25)'); sh.addColorStop(1,'rgba(0,0,0,.7)');
+  ctx.fillStyle = sh; ctx.fillRect(-2,-2,4,4); ctx.restore();
+  // lem kapuce
+  ctx.beginPath(); hole(ctx); ctx.strokeStyle=g.dark; ctx.lineWidth=.26; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0,.22,.95,1.17,0,0,Math.PI*2); ctx.strokeStyle='rgba(0,0,0,.25)'; ctx.lineWidth=.04; ctx.stroke();
+  // šňůrky
+  ctx.lineCap='round'; ctx.strokeStyle=g.accent; ctx.lineWidth=.09;
+  ctx.beginPath(); ctx.moveTo(-.45,1.05); ctx.quadraticCurveTo(-.55,1.9,-.42,2.7); ctx.moveTo(.45,1.05); ctx.quadraticCurveTo(.58,1.85,.5,2.6); ctx.stroke();
+  ctx.fillStyle=g.accent; ctx.fillRect(-.5,2.66,.16,.28); ctx.fillRect(.43,2.56,.16,.28);
+  ctx.restore();
+}
+
 /* ---------- FIGURÍNA ---------- */
 function mannequinPose(W,H,t,still=false){
   const k = Math.min(H/640, W/430);
@@ -524,7 +579,7 @@ function mannequinPose(W,H,t,still=false){
   const lw={x:le.x-Math.sin(aL*.4)*fo, y:le.y+Math.cos(aL*.4)*fo};
   const re={x:rs.x+Math.sin(aR)*up, y:rs.y+Math.cos(aR)*up};
   const rw={x:re.x+Math.sin(aR*.4)*fo, y:re.y+Math.cos(aR*.4)*fo};
-  return {ls,le,lw,lh,rs,re,rw,rh, head:{x:cx+tilt*20*k, y:sy-92*k, r:40*k}, k};
+  return {ls,le,lw,lh,rs,re,rw,rh, head:{x:cx+tilt*20*k, y:sy-92*k, r:40*k, a:-tilt}, k};
 }
 function drawBackdrop(ctx,W,H,c1='#ece7dc',c2='#d9d2c3'){
   const g = ctx.createRadialGradient(W/2,H*.35,10,W/2,H*.45,Math.max(W,H)*.8);
@@ -550,12 +605,13 @@ function drawMannequinTop(ctx,P){
   g.addColorStop(0,'#f2e3d1'); g.addColorStop(1,'#cfb89e');
   ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(P.head.x,P.head.y,P.head.r*.82,P.head.r,0,0,Math.PI*2); ctx.fill();
 }
-function drawMannequinScene(ctx,W,H,g,t,f=1,still=false){
+function drawMannequinScene(ctx,W,H,g,t,f=1,still=false,hoodUp=true){
   drawBackdrop(ctx,W,H);
   const P = mannequinPose(W,H,t,still);
   drawMannequinBody(ctx,P,H);
-  drawGarment(ctx,P,g,f);
+  drawGarment(ctx,P,g,f,hoodUp);
   drawMannequinTop(ctx,P);
+  if(hoodUp) drawHood(ctx,P,g,f);
   return P;
 }
 // produktová fotka (bez figuríny)
@@ -566,15 +622,17 @@ function drawFlat(cv,g){
   const ctx=cv.getContext('2d');
   const cs=getComputedStyle(document.documentElement);
   ctx.fillStyle = cv.dataset.bg || cs.getPropertyValue('--bg').trim() || '#f4f1ea'; ctx.fillRect(0,0,W,H);
-  const k = Math.min(W/400, H/500), cx=W/2, sy=H*.2;
+  const k = Math.min(W/400, H/500)*(g.bigHood?.82:1), cx=W/2, sy=H*(g.bigHood?.3:.2);
   const P = { ls:{x:cx-95*k,y:sy}, rs:{x:cx+95*k,y:sy}, le:{x:cx-148*k,y:sy+150*k}, re:{x:cx+148*k,y:sy+150*k},
               lw:{x:cx-172*k,y:sy+290*k}, rw:{x:cx+172*k,y:sy+290*k}, lh:{x:cx-72*k,y:sy+250*k}, rh:{x:cx+72*k,y:sy+250*k} };
   ctx.save(); ctx.shadowColor='rgba(0,0,0,.18)'; ctx.shadowBlur=18*k; ctx.shadowOffsetY=8*k;
-  drawGarment(ctx,P,g,1); ctx.restore();
+  P.head = {x:cx, y:sy-62*k, r:40*k, a:0};
+  drawGarment(ctx,P,g,1,true); ctx.restore();
+  if(g.bigHood){ ctx.save(); ctx.shadowColor='rgba(0,0,0,.18)'; ctx.shadowBlur=10*k; drawHood(ctx,P,g,1,true); ctx.restore(); }
 }
 
 /* ---------- STAV ---------- */
-let current = 0, size = 'M', source = 'mannequin';
+let current = 0, size = 'M', source = 'mannequin', hoodUp = true;
 let heightCm = store.get('vlna-height', 175);
 let measuredSh = null; const shHist = [];
 let cart = store.get('vlna-cart', []);
@@ -618,7 +676,7 @@ requestAnimationFrame(heroFrame);
 /* ---------- KATALOG ---------- */
 const grid = $('#grid');
 grid.innerHTML = PRODUCTS.map((p,i)=>`
-  <article class="card">
+  <article class="card${i===0?' featured':''}">
     <div class="img"><canvas data-i="${i}"></canvas>${p.tag?`<span class="tag">${p.tag}</span>`:''}</div>
     <div class="body">
       <h3>${p.name}</h3><div class="p">${fmt(p.price)}</div>
@@ -672,7 +730,9 @@ function select(i){
   $('#pIndex').textContent = `${i+1} / ${PRODUCTS.length}`;
   $('#addStudio').textContent = `Do košíku · ${fmt(p.price)}`;
   thumbs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.i===i));
+  $('#hoodBtn').style.display = p.bigHood ? '' : 'none';
 }
+$('#hoodBtn').onclick = ()=>{ hoodUp = !hoodUp; $('#hoodBtn').textContent = hoodUp ? '🫥 Sundat kapuci' : '🫥 Nasadit kapuci a schovat se'; };
 
 /* ---------- KABINKA: ZDROJE ---------- */
 const studioCv = $('#studioCanvas'), sctx = studioCv.getContext('2d');
@@ -758,13 +818,25 @@ function poseFrom(lm, map){
     if(X.e.v<.35){ X.e = {x:X.s.x + n.x*sd*.85 + u.x*sg*sd*.1, y:X.s.y + n.y*sd*.85 + u.y*sg*sd*.1}; est=true; }
     if(X.w.v<.35 || est){ X.w = {x:X.e.x + n.x*sd*.8 + u.x*sg*sd*.03, y:X.e.y + n.y*sd*.8 + u.y*sg*sd*.03}; }
   }
-  return {ls:A.s,le:A.e,lw:A.w,lh:A.h, rs:B.s,re:B.e,rw:B.w,rh:B.h};
+  let head = null; const nose = pt(0), e1 = pt(7), e2 = pt(8);
+  if(e1.v>.3 && e2.v>.3){
+    const ed = dist(e1,e2), em = {x:(e1.x+e2.x)/2, y:(e1.y+e2.y)/2};
+    const [el,er] = e1.x<e2.x ? [e1,e2] : [e2,e1];
+    head = {x: em.x+(nose.x-em.x)*.35, y: em.y+(nose.y-em.y)*.35, r: Math.max(ed*.62, sd*.22), a: Math.atan2(er.y-el.y, er.x-el.x)};
+  } else if(nose.v>.4){
+    head = {x:nose.x, y:nose.y - sd*.05, r: sd*.26, a: Math.atan2(u.y,u.x)};
+  }
+  return {ls:A.s,le:A.e,lw:A.w,lh:A.h, rs:B.s,re:B.e,rw:B.w,rh:B.h, head};
 }
 function smoothPose(p){
   if(!p){ return smooth; }
   if(!smooth){ smooth = structuredClone(p); return smooth; }
   const jump = dist(p.ls, smooth.ls) > dist(p.ls,p.rs)*1.5;
-  for(const k in p){ if(jump){ smooth[k]={...p[k]}; continue; } smooth[k].x += (p[k].x-smooth[k].x)*.5; smooth[k].y += (p[k].y-smooth[k].y)*.5; }
+  for(const k in p){
+    if(!p[k]){ smooth[k]=null; continue; }
+    if(jump || !smooth[k]){ smooth[k]={...p[k]}; continue; }
+    for(const c of ['x','y','r','a']) if(p[k][c]!=null) smooth[k][c] += (p[k][c]-smooth[k][c])*.5;
+  }
   return smooth;
 }
 function measure(lm, world, sw, sh){
@@ -808,14 +880,14 @@ function studioFrame(now){
         } else lostFrames++;
         if(lostFrames>12){ livePose=null; smooth=null; setStatus('Hledám postavu…'); setHint('Ustup trochu dál, aby byla vidět obě ramena.'); }
       }
-      if(livePose) drawGarment(sctx, livePose, g, fi.f);
+      if(livePose){ drawGarment(sctx, livePose, g, fi.f, hoodUp); if(hoodUp) drawHood(sctx, livePose, g, fi.f); }
     } else if(source==='photo' && photo){
       sctx.fillStyle='#1b1b1b'; sctx.fillRect(0,0,W,H);
       const iw=photo.naturalWidth, ih=photo.naturalHeight, sc=Math.min(W/iw,H/ih), dw=iw*sc, dh=ih*sc, dx=(W-dw)/2, dy=(H-dh)/2;
       sctx.drawImage(photo,dx,dy,dw,dh);
-      if(photoPose){ const p = poseFrom(photoPose.lm, (x,y)=>({x:dx+x*dw, y:dy+y*dh})); if(p){ sctx.save(); sctx.beginPath(); sctx.rect(dx,dy,dw,dh); sctx.clip(); drawGarment(sctx,p,g,fi.f); sctx.restore(); } }
+      if(photoPose){ const p = poseFrom(photoPose.lm, (x,y)=>({x:dx+x*dw, y:dy+y*dh})); if(p){ sctx.save(); sctx.beginPath(); sctx.rect(dx,dy,dw,dh); sctx.clip(); drawGarment(sctx,p,g,fi.f,hoodUp); if(hoodUp) drawHood(sctx,p,g,fi.f); sctx.restore(); } }
     } else if(source==='mannequin' || source==='photo'){
-      drawMannequinScene(sctx,W,H,g,now/1000,fi.f);
+      drawMannequinScene(sctx,W,H,g,now/1000,fi.f,false,hoodUp);
       if(source==='photo'){ sctx.fillStyle='rgba(0,0,0,.35)'; sctx.fillRect(0,0,W,H); }
     } else {
       sctx.fillStyle='#1b1b1b'; sctx.fillRect(0,0,W,H);
