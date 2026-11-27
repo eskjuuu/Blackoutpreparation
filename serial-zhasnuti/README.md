@@ -3,10 +3,21 @@
 Cíl: nasbírat sledující příběhem → později z postav a symbolu udělat značku oblečení.
 Formát: 9:16, díly 60–90 s, každý díl končí cliffhangerem. Vzhled: realistická 3D animace jako z filmu.
 
-## Bible postav (VŽDY stejný popis v každém promptu!)
+## Bible postav (VŽDY stejný popis v každém promptu!) – schváleno 27. 11.
 
-| Postava | Popis do promptu (EN) | Signature outfit = budoucí merch |
-|---|---|---|
+**Styl:** Arcane-style painterly 3D animation (malovaná 3D textura, ostré rysy, temné neonové světlo), Praha, noc, déšť. 9:16. Český AI dabing.
+
+| Postava | Popis do promptu (EN) |
+|---|---|
+| **Eskju Brix** (~25) | young man ~25, blond mullet haircut, light goth vibe, black leather jacket, silver jewelry: chain necklace, earrings, rings, wristwatch; taller than Rita |
+| **Rita Brix** (~25, manželka) | young woman ~25, long straight deep red hair with blunt bangs, edgy goth look, a bit shorter than Eskju, black leather jacket, lots of silver jewelry: layered chains, many earrings, necklaces, rings |
+| **Mína** (kočka) | grey tabby cat, glowing green eyes, small silver collar with a faint blue glowing chip |
+| **Žena v bílém** (padouch) | elegant woman 40s, platinum bob, long white coat, cold smile |
+
+**Auto:** black tuned luxury four-door coupe (CLS-like silhouette, no logos), dark tinted windows, red accents, chrome details.
+**Symbol ⟁:** záhadný znak – laboratoř, čip, bundy. Později logo značky.
+
+---|---|---|
 | **Eskju Brix** | handsome man, early 30s, short dark hair, light stubble, calm intense grey eyes | černá technická bunda s kapucí, na rukávu malý bílý symbol ⟁ |
 | **Rita Brix** (manželka) | beautiful woman, late 20s, long wavy copper-red hair, freckles, green eyes | krémová oversize péřová bunda, na zádech vyšitý symbol ⟁ |
 | **Mína** (kočka) | grey tabby cat, glowing green eyes, small silver collar with a faint blue glowing chip | – (batoh pro kočku = produkt) |
