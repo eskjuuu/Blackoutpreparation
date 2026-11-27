@@ -94,3 +94,19 @@ Počítej s +50 % na opakování nepovedených záběrů.
 - Hlasy (ElevenLabs v4): Eskju = „Dylan“ b847bc29-f184-583a-8ad9-d1f1e16d1a60 · Rita = „Raina“ 1c3a4775-9afb-52c1-a2bf-b6543231a9a1
 - Pipeline: klíčové snímky GPT Image 2.6 (medium, 2k, 9:16, s kartami jako referencí) → Kling 4.0 Flash image-to-video → dabing + hudba ElevenLabs → střih `dil1/strih/sestavit.sh` (ffmpeg, titulky ASS)
 - Díl 1 hotový: `dil1/ZHASNUTI-dil1.mp4` (60 s), cena ~118 kreditů
+
+## DÍL 2 – „Honička“ (návrh, realistická verze, ~60 s)
+| # | Čas | Záběr | Dialog | Model |
+|---|---|---|---|---|
+| 1 | 0–3 | „Minule…“ – reflektory ve zpětném zrcátku (klip z dílu 1) | – | zdarma |
+| 2 | 3–8 | Eskju podřadí, motor zařve, auto vystřelí do tmy | – | Kling 5 s |
+| 3 | 8–12 | Detail Eskju | „Drž Mínu. A drž se.“ | Wan 4 s |
+| 4 | 12–19 | Honička tmavou Prahou, za nimi černé SUV | – | Kling 7 s |
+| 5 | 19–23 | Rita s batohem na klíně, Mína kouká síťkou | „Kdo to sakra je?!“ | Wan 4 s |
+| 6 | 23–30 | Smyk na mostě přes Vltavu | – | Kling 7 s |
+| 7 | 30–35 | SUV zastaví napříč a zablokuje most | – | Kling 5 s |
+| 8 | 35–42 | Vystoupí Žena v bílém (platinový bob, bílý kabát, deštník) a jde k nim | – | Kling 7 s |
+| 9 | 42–47 | Detail: zvedne fotku – je na ní Mína | – | Kling 5 s |
+| 10 | 47–53 | Žena v bílém u okna, chladně | „Vraťte mi, co je moje.“ | Wan 6 s |
+| 11 | 53–57 | Žena v bílém, úsměv | „Že, Rito?“ | Wan 4 s |
+| 12 | 57–60 | Eskju se pomalu otočí na Ritu, Rita zbledne → „DÍL 3 ZÍTRA“ | – | Kling 3 s |

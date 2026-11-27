@@ -1,0 +1,24 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dialog,DejaVu Sans,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,3,1,2,50,50,250,1
+Style: Titul,DejaVu Serif,86,&H00FFFFFF,&H00FFFFFF,&H000000B0,&H00000000,1,0,0,0,100,100,8,0,1,4,0,5,40,40,0,1
+Style: Podtitul,DejaVu Sans,34,&H00D0D0D0,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,4,0,1,2,0,5,40,40,0,1
+Style: Minule,DejaVu Sans,36,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,1,0,0,100,100,3,0,1,3,0,8,40,40,140,1
+Style: Konec,DejaVu Serif,70,&H00FFFFFF,&H00FFFFFF,&H000000B0,&H00000000,1,0,0,0,100,100,6,0,1,4,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.80,Minule,,0,0,0,,{\fad(200,300)}Minule…
+Dialogue: 0,0:00:03.30,0:00:07.30,Titul,,0,0,0,,{\fad(400,500)\pos(360,560)}ZHASNUTÍ
+Dialogue: 0,0:00:03.70,0:00:07.30,Podtitul,,0,0,0,,{\fad(400,500)\pos(360,650)}DÍL 2 · HONIČKA
+Dialogue: 0,0:00:08.05,0:00:10.60,Dialog,,0,0,0,,Eskju: Drž Mínu. A drž se.
+Dialogue: 0,0:00:19.05,0:00:21.20,Dialog,,0,0,0,,Rita: Kdo to sakra je?!
+Dialogue: 0,0:00:47.05,0:00:49.30,Dialog,,0,0,0,,Vraťte mi, co je moje.
+Dialogue: 0,0:00:52.05,0:00:53.80,Dialog,,0,0,0,,Že, Rito?
+Dialogue: 0,0:00:58.10,0:01:00.00,Konec,,0,0,0,,{\fad(200,0)\pos(360,600)}DÍL 3 ZÍTRA
