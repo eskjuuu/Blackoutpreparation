@@ -87,3 +87,10 @@ Cena kreditu: dobití 1000 kr = $39,10 (~0,82 Kč/kr) · 4000 kr = $149,60 (~0,7
 Počítej s +50 % na opakování nepovedených záběrů.
 
 **Levná strategie („motion comic“):** většina záběrů = statický obrázek s pohybem kamery + dabing (~1 kr/záběr), animovat jen 2–3 klíčové momenty na díl. Opakovaně používat stejné úvodní/přechodové záběry.
+
+## Výroba – schválené volby (27. 11.)
+- Karty: Eskju **A** (`karty/eskju-1.png`), Rita **B** (`karty/rita-2.png`), Mína **B** (`karty/mina-2.png`), auto **A** (`karty/auto-1.png`)
+- Higgsfield ID referencí: Eskju 8fba475c-0f4a-45cc-93e4-2d6f5f0a32c5 · Rita 0bd7809a-c516-4422-850d-48d4036f5297 · Mína 0d48f7bc-52a0-4fa4-b355-4d4627fc53ee · auto fcfe478f-a883-4267-89ee-62b43eff1b35 · batoh f18c2a21-fc0d-4025-bb0d-8f137d8a77fb
+- Hlasy (ElevenLabs v4): Eskju = „Dylan“ b847bc29-f184-583a-8ad9-d1f1e16d1a60 · Rita = „Raina“ 1c3a4775-9afb-52c1-a2bf-b6543231a9a1
+- Pipeline: klíčové snímky GPT Image 2.6 (medium, 2k, 9:16, s kartami jako referencí) → Kling 4.0 Flash image-to-video → dabing + hudba ElevenLabs → střih `dil1/strih/sestavit.sh` (ffmpeg, titulky ASS)
+- Díl 1 hotový: `dil1/ZHASNUTI-dil1.mp4` (60 s), cena ~118 kreditů
