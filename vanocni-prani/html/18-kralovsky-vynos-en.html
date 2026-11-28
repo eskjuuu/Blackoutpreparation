@@ -1,0 +1,261 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Royal Christmas Decree</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Pixelify+Sans:wght@400;700&family=Exo+2:wght@400;600;800&family=Courier+Prime:wght@400;700&family=Grenze+Gotisch:wght@700&family=Baloo+2:wght@600;800&family=Grandstander:wght@700;900&family=Abril+Fatface&family=Lobster&family=Kalam:wght@400;700&family=Bangers&family=Outfit:wght@400;600;800&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Sniglet:wght@400;800&family=Bebas+Neue&family=Pacifico&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Fredoka:wght@400;600;700&display=block">
+<style>@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #ddd; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page {
+  width: 210mm; height: 297mm; padding: 8mm; overflow: hidden; position: relative;
+  background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 12.5px;
+  page-break-after: always; break-after: page;
+}
+.frame {
+  height: 100%; display: flex; flex-direction: column; gap: 3.2mm; position: relative;
+  border: 2.2mm double var(--a); border-radius: 4mm; padding: 6mm 7mm 4mm; overflow: hidden;
+  background: var(--paper);
+}
+.ic { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; }
+.ic svg { width: 100%; height: 100%; display: block; }
+
+/* Hlavička */
+header { display: flex; align-items: center; gap: 4mm; text-align: center; }
+.hicon { width: 17mm; height: 17mm; color: var(--a); flex: none; }
+.hicon.r { color: var(--b); }
+.ht { flex: 1; }
+h1 { font-family: var(--head); font-size: var(--ts); line-height: 1.05; color: var(--a); font-weight: 900; }
+.sub { margin-top: 1.6mm; font-size: 11.5px; letter-spacing: .02em; opacity: .85; font-weight: 600; }
+
+main { flex: 1; display: flex; flex-direction: column; gap: 3.4mm; min-height: 0; overflow: hidden; }
+section { display: flex; flex-direction: column; gap: 1.6mm; }
+section.grow { flex: 1; min-height: 0; }
+h3 { font-family: var(--head); font-size: 15px; color: var(--b); font-weight: 800; letter-spacing: .01em; }
+
+.grid { display: grid; gap: 2mm 6mm; }
+.c1 { grid-template-columns: 1fr; } .c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+
+.ln { display: block; flex: 1; border-bottom: 1.6px solid color-mix(in srgb, var(--ink) 55%, transparent); min-height: 8mm; }
+.field { display: flex; align-items: flex-end; gap: 2mm; }
+.field label { font-size: 11.5px; font-weight: 700; white-space: nowrap; padding-bottom: .6mm; }
+
+.check { display: flex; align-items: center; gap: 2.2mm; font-size: 12px; line-height: 1.2; }
+.box { width: 4.8mm; height: 4.8mm; border: 2px solid var(--a); border-radius: 1.2mm; flex: none; background: #fff; }
+
+.mrow { display: flex; align-items: center; gap: 1.4mm; }
+.mlab { font-size: 11px; font-weight: 700; white-space: nowrap; }
+.seg { flex: 1; height: 8mm; border: 2px solid var(--a); border-radius: 2mm; display: grid; place-items: center;
+  font-size: 10px; font-weight: 800; color: color-mix(in srgb, var(--a) 50%, transparent);
+  background: color-mix(in srgb, var(--a) calc(var(--i) * 2.5%), #fff); }
+
+.whead { display: flex; align-items: baseline; justify-content: space-between; }
+.rl { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; color: var(--a); padding-right: 1mm; }
+.wish { display: flex; align-items: flex-end; gap: 3mm; }
+.num { width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--a); color: #fff; display: grid; place-items: center;
+  font-weight: 800; font-size: 13px; flex: none; font-family: var(--head); }
+.rate { display: flex; gap: 1mm; color: var(--a); font-size: 6.5mm; flex: none; }
+
+.ruled { flex: 1; min-height: calc(var(--n) * 9.5mm);
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(9.5mm - 1.6px), color-mix(in srgb, var(--ink) 50%, transparent) calc(9.5mm - 1.6px) 9.5mm); }
+section.lines:not(.grow) .ruled { flex: none; height: calc(var(--n) * 9.5mm); }
+
+.draw .dbox { flex: 1; min-height: 34mm; border: 2.4px dashed var(--b); border-radius: 4mm; position: relative; background: #fff8; }
+.shape { position: absolute; inset: 4mm; width: calc(100% - 8mm); height: calc(100% - 8mm); color: color-mix(in srgb, var(--b) 40%, transparent); }
+.shape svg { width: 100%; height: 100%; }
+.s-cookie .shape { color: color-mix(in srgb, var(--a) 35%, transparent); }
+.s-hand .shape { opacity: .15; }
+.s-grid .dbox { background-color: #fff; background-image:
+  linear-gradient(color-mix(in srgb, var(--b) 18%, transparent) 1px, transparent 1px),
+  linear-gradient(90deg, color-mix(in srgb, var(--b) 18%, transparent) 1px, transparent 1px);
+  background-size: 5mm 5mm; }
+.s-photo .dbox { border: none; background: #fff; box-shadow: 0 0 0 1.5mm #fff, 0 0 0 calc(1.5mm + 1.5px) #0003; transform: rotate(-1deg);
+  margin: 7mm 4mm 4mm; border-bottom: 9mm solid #fff; }
+.s-photo .dbox::before, .s-photo .dbox::after { content: ''; position: absolute; top: -5mm; width: 22mm; height: 7mm; background: #e9d79a99; }
+.s-photo .dbox::before { left: -6mm; transform: rotate(-30deg); } .s-photo .dbox::after { right: -6mm; transform: rotate(30deg); }
+.s-cloud .dbox { border-radius: 18mm; border-style: dotted; border-width: 3px; }
+
+.doors { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.6mm; }
+.door { aspect-ratio: 1; border: 2px solid var(--a); border-radius: 2mm; display: grid; place-items: center; font-weight: 800;
+  font-size: 13px; color: var(--a); background: #fff; }
+.door:nth-child(odd) { border-color: var(--b); color: var(--b); }
+.note { font-size: 11px; font-style: italic; padding: 2mm 3mm; border-radius: 2mm; background: color-mix(in srgb, var(--b) 10%, transparent); }
+
+.frames { flex: 1; display: flex; gap: 4mm; min-height: 0; }
+.frame-s { flex: 1; display: flex; flex-direction: column; gap: 1.4mm; text-align: center; font-weight: 700; font-size: 12px; }
+.scr { flex: 1; min-height: 32mm; border: 2.4px solid var(--ink); border-radius: 3mm; background: #fff; position: relative; }
+.scr b { position: absolute; top: 1.5mm; left: 2mm; font-size: 11px; color: var(--a); }
+
+.srow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+.sw { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1mm; }
+.sw .big { width: 30mm; height: 30mm; color: var(--a); }
+.sw b { position: absolute; top: 12mm; font-size: 18px; color: var(--a); font-family: var(--head); }
+.sw .ln { width: 100%; flex: none; min-height: 8mm; }
+
+.picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm 5mm; }
+.pk { display: flex; flex-direction: column; align-items: center; gap: 1mm; font-weight: 600; font-size: 13px; }
+.pk .ic { width: 22mm; height: 22mm; padding: 3mm; border: 2.4px dashed var(--b); border-radius: 50%; color: var(--ink); }
+
+/* Patička */
+footer { display: flex; align-items: flex-end; gap: 6mm; }
+.sig { flex: 1; display: flex; flex-direction: column; gap: 1mm; }
+.sig.short { flex: .5; }
+.sig label, .finger label { font-size: 10.5px; font-weight: 700; opacity: .8; }
+.finger { display: flex; flex-direction: column; align-items: center; gap: 1mm; }
+.finger span { width: 17mm; height: 20mm; border: 2px dashed var(--ink); border-radius: 50% / 45%; opacity: .6; }
+.stamp { width: 29mm; height: 29mm; flex: none; border-radius: 50%; border: 2.4px solid var(--a); padding: 1.3mm; transform: rotate(-12deg);
+  color: var(--a); opacity: .9; }
+.stamp > span { width: 100%; height: 100%; border-radius: 50%; border: 1.2px dashed var(--a); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; gap: .6mm; padding: 1.5mm; }
+.stamp .ic { width: 6.5mm; height: 6.5mm; }
+.stamp b { font-family: var(--head); font-size: 9.5px; line-height: 1.05; letter-spacing: .03em; font-weight: 900; }
+.stamp i { font-size: 7.5px; font-style: normal; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.hint { text-align: center; font-size: 9px; opacity: .55; letter-spacing: .04em; margin-top: -1mm; }
+
+/* ── Specifika motivů ─────────────────────────── */
+.t-official .frame { border-color: var(--a); outline: 1.2mm solid var(--b); outline-offset: -4.5mm; }
+.t-official h1 { letter-spacing: -.01em; }
+.t-official .sub { text-transform: uppercase; font-size: 9.5px; letter-spacing: .12em; }
+
+/* tmavý pruh v hlavičce: pixel, space, night */
+.t-pixel header, .t-space header, .t-night header { margin: -6mm -7mm 0; padding: 6mm 7mm 5mm; background: var(--band); color: #fff; }
+.t-pixel .sub, .t-space .sub, .t-night .sub { color: #fff; opacity: .9; }
+.t-space header, .t-night header { background-image:
+  radial-gradient(1.2px 1.2px at 12% 20%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 30% 75%, #fff 50%, transparent),
+  radial-gradient(1px 1px at 48% 30%, #fff 50%, transparent), radial-gradient(1.6px 1.6px at 66% 82%, #fff 50%, transparent),
+  radial-gradient(1px 1px at 80% 18%, #fff 50%, transparent), radial-gradient(1.3px 1.3px at 92% 60%, #fff 50%, transparent),
+  radial-gradient(1px 1px at 22% 50%, #fffa 50%, transparent), radial-gradient(1px 1px at 58% 58%, #fffa 50%, transparent); }
+.t-pixel .frame { border: 2mm solid var(--band); border-radius: 0; box-shadow: inset 0 0 0 1.2mm var(--a); }
+.t-pixel header { background-image: repeating-linear-gradient(90deg, #ffffff08 0 4mm, transparent 4mm 8mm); }
+.t-pixel h1 { color: #ffd84d; text-shadow: 3px 3px 0 var(--a); }
+.t-pixel .num, .t-pixel .box, .t-pixel .dbox, .t-pixel .seg { border-radius: 0; }
+.t-pixel .dbox { border-style: solid; border-width: 3px; }
+.t-space .frame { border: 1.6mm solid var(--band); }
+.t-space h1 { color: #fff; text-transform: uppercase; letter-spacing: .04em; }
+.t-space .hicon.l { color: var(--a); } .t-space .hicon.r { color: #9aa6ff; }
+.t-night .frame { border: 1.6mm solid var(--band); }
+.t-night h1 { color: #ffd76a; font-style: italic; }
+.t-night .hicon { color: #ffd76a; }
+
+.t-secret .frame { border: 2px solid var(--ink); border-radius: 1mm 6mm 1mm 1mm; }
+.t-secret .frame::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(-45deg, transparent 0 9mm, #0000000a 9mm 18mm); }
+.t-secret h1 { color: var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.t-secret h1::first-line { color: var(--a); }
+.t-secret .box { border-radius: 0; border-color: var(--ink); }
+.t-secret .num { border-radius: 0; background: var(--ink); }
+.t-secret .stamp { border-radius: 2mm; transform: rotate(-8deg); width: 34mm; }
+.t-secret .stamp > span { border-radius: 1mm; }
+
+.t-potion .frame { border-color: var(--a); background: radial-gradient(circle at 85% 8%, #e8d6ff 0 18mm, transparent 18.2mm), var(--paper); }
+.t-potion h1 { background: linear-gradient(90deg, var(--a), var(--b)); -webkit-background-clip: text; color: transparent; }
+
+.t-unicorn .frame { border: 2mm solid transparent; border-radius: 8mm;
+  background: linear-gradient(var(--paper), var(--paper)) padding-box,
+              linear-gradient(135deg, #ff7eb6, #ffc36b, #fff36b, #7ef0a7, #6fc6ff, #b48cff) border-box; }
+.t-unicorn h1 { background: linear-gradient(90deg, #ff5fae, #b06bff 50%, #4fb0ff); -webkit-background-clip: text; color: transparent; }
+.t-unicorn .num { background: linear-gradient(135deg, #ff7eb6, #b48cff); }
+
+.t-dino .frame { border: 2mm solid var(--b); border-radius: 6mm; box-shadow: inset 0 0 0 1mm #f4f8e8, inset 0 0 0 1.6mm var(--a); }
+.t-dino h1 { color: var(--b); text-shadow: 2px 2px 0 #e0742b55; }
+
+.t-ticket .frame { border: 2px dashed var(--a); border-radius: 2mm;
+  background: radial-gradient(circle at 0 38%, #ddd 0 6mm, transparent 6.2mm), radial-gradient(circle at 100% 38%, #ddd 0 6mm, transparent 6.2mm),
+              linear-gradient(180deg, #fff1b8, var(--paper) 30%); }
+.t-ticket header { border-bottom: 2px dashed var(--a); padding-bottom: 4mm; }
+.t-ticket h1 { color: var(--b); }
+.t-ticket .sub { text-transform: uppercase; font-size: 9.5px; letter-spacing: .1em; }
+.t-ticket .stamp { border-style: dotted; }
+
+.t-globe .frame { border-color: var(--a);
+  background-image: radial-gradient(#2f7fc125 1.6px, transparent 2px); background-size: 7mm 7mm; }
+.t-globe .s-globe .dbox { border: none; background: transparent; }
+.t-globe .s-globe .shape { color: var(--a); inset: 0; width: 100%; height: 100%; }
+
+.t-blueprint .frame { border: 1.4mm solid var(--a); border-radius: 1mm;
+  background-image: linear-gradient(#1f6fd112 1px, transparent 1px), linear-gradient(90deg, #1f6fd112 1px, transparent 1px);
+  background-size: 6mm 6mm; }
+.t-blueprint h1 { color: var(--ink); }
+.t-blueprint .num { background: var(--ink); border-radius: 1mm; }
+
+.t-comic .frame { border: 1.6mm solid #111; border-radius: 2mm; box-shadow: inset 2mm 2mm 0 var(--y); }
+.t-comic header { background: radial-gradient(#ffd40066 1.4px, transparent 1.8px) 0 0/3.5mm 3.5mm; margin: -6mm -7mm 0; padding: 6mm 7mm 4mm; border-bottom: 1.2mm solid #111; }
+.t-comic h1 { color: var(--a); -webkit-text-stroke: 1.4px #111; text-shadow: 3px 3px 0 #111; letter-spacing: .02em; }
+.t-comic .hicon.l { color: var(--y); filter: drop-shadow(2px 2px 0 #111); }
+.t-comic h3 { font-size: 19px; color: var(--b); letter-spacing: .04em; }
+.t-comic .dbox, .t-comic .box { border-style: solid; border-color: #111; }
+.t-comic .dbox { box-shadow: 2mm 2mm 0 #111; border-width: 2.4px; }
+
+.t-creator .frame { border: none; border-radius: 6mm; box-shadow: inset 0 0 0 1.2mm var(--ink); }
+.t-creator header { justify-content: flex-start; text-align: left; }
+.t-creator .hicon.l { color: var(--a); width: 20mm; height: 20mm; }
+.t-creator .hicon.r { display: none; }
+.t-creator h1 { color: var(--ink); letter-spacing: -.02em; font-weight: 800; }
+.t-creator .sub { color: var(--b); }
+.t-creator section { background: #f4f2fb; border-radius: 4mm; padding: 3mm 4mm; }
+.t-creator .num { background: var(--ink); border-radius: 2mm; }
+.t-creator .scr { border-radius: 4mm; }
+.t-creator .scr::after { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 0; height: 0;
+  border-left: 7mm solid #ff2e4d33; border-top: 4.5mm solid transparent; border-bottom: 4.5mm solid transparent; }
+
+.t-kindness .frame { border-color: var(--a); }
+.t-kindness .ruled, .t-kindness .check { font-size: 14px; }
+
+.t-ginger .frame { border: 2mm solid var(--a); border-radius: 8mm;
+  box-shadow: inset 0 0 0 1.4mm var(--paper), inset 0 0 0 2.4mm #fff, inset 0 0 0 3mm var(--b); }
+.t-ginger h1 { color: var(--a); }
+.t-ginger .s-cookie .dbox { border-color: var(--a); }
+
+.t-detective .frame { border: 2px solid var(--ink); border-radius: 0; box-shadow: inset 0 0 0 2.5mm var(--paper), inset 0 0 0 3mm var(--ink); }
+.t-detective h1 { color: var(--ink); letter-spacing: .05em; }
+.t-detective h3 { font-family: 'Bebas Neue'; font-size: 18px; letter-spacing: .06em; color: var(--a); }
+.t-detective .num { border-radius: 0; background: var(--a); }
+.t-detective .stamp { border-radius: 2mm; width: 34mm; transform: rotate(8deg); }
+.t-detective .stamp > span { border-radius: 1mm; }
+
+.t-ocean .frame { border: 2mm solid var(--a); border-radius: 8mm;
+  background: linear-gradient(180deg, var(--paper) 78%, #d2f1ee); }
+.t-ocean h1 { color: var(--ink); font-weight: 400; }
+.t-ocean h3 { color: var(--a); }
+.t-ocean .num { background: var(--b); }
+
+.t-royal .frame { border: 2.4mm double var(--b); border-radius: 2mm; box-shadow: inset 0 0 0 1.6mm var(--paper), inset 0 0 0 2.2mm var(--a); }
+.t-royal h1 { color: var(--a); letter-spacing: .02em; }
+.t-royal .hicon { color: var(--b); }
+.t-royal h3 { font-style: italic; color: var(--a); font-size: 16px; }
+.t-royal .num { background: var(--b); }
+.t-royal .stamp { background: radial-gradient(circle, #a8213a, #7a1426); color: #f7e1b0; border-color: #7a1426; }
+.t-royal .stamp > span { border-color: #f7e1b099; }
+
+.t-vintage .frame { border: 3mm solid transparent; border-radius: 1mm;
+  background: linear-gradient(var(--paper), var(--paper)) padding-box,
+    repeating-linear-gradient(-45deg, var(--a) 0 6mm, #fff 6mm 9mm, var(--b) 9mm 15mm, #fff 15mm 18mm) border-box; }
+.t-vintage h1 { font-style: italic; color: var(--a); font-weight: 700; }
+.t-vintage h3 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: var(--b); }
+.t-vintage .ruled { font-family: 'Lora'; }
+.t-vintage .stamp { background: radial-gradient(circle at 40% 35%, #d23a3a, #8e1414); color: #ffe9d6; border: none; width: 26mm; height: 26mm; }
+.t-vintage .stamp > span { border-color: #ffe9d688; }
+
+.t-toddler { font-size: 14px; }
+.t-toddler .frame { border: 2.4mm dashed var(--a); border-radius: 10mm; }
+.t-toddler h1 { color: var(--b); }
+.t-toddler h3 { font-size: 18px; color: var(--a); }
+.t-toddler .field label { font-size: 15px; }
+.t-toddler .frame-s { font-size: 15px; }
+.t-toddler .scr { border-style: dashed; border-color: var(--b); border-radius: 6mm; }
+</style></head><body><div class="page t-royal" style="--paper:#fbf2da;--ink:#3b2410;--a:#8c1c2c;--b:#b8860b;--head:'Cinzel Decorative', serif;--body:'EB Garamond', serif;--ts:30px;--band:#8c1c2c;--y:#b8860b">
+  <div class="frame">
+    <header>
+      <span class="ic hicon l"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span>
+      <div class="ht"><h1>Royal Christmas Decree</h1><p class="sub">By order of His or Her Royal Majesty</p></div>
+      <span class="ic hicon r"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span>
+    </header>
+    <main><section class="fields"><div class="grid c3"><div class="field"><label>His / Her Majesty</label><span class="ln"></span></div><div class="field"><label>Age</label><span class="ln"></span></div><div class="field"><label>Kingdom of</label><span class="ln"></span></div></div></section><section class="lines"><h3>Be it known that this year I…</h3><div class="ruled" style="--n:3"></div></section><section class="wishes"><div class="whead"><h3>The Royal wishes</h3><span class="rl">crowns</span></div><div class="wish"><span class="num">1</span><span class="ln"></span><span class="rate"><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span></span></div><div class="wish"><span class="num">2</span><span class="ln"></span><span class="rate"><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span></span></div><div class="wish"><span class="num">3</span><span class="ln"></span><span class="rate"><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span></span></div><div class="wish"><span class="num">4</span><span class="ln"></span><span class="rate"><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span></span></div></section><section class="checks"><h3>Royal promises</h3><div class="grid c2"><div class="check"><span class="box"></span>to rule with kindness</div><div class="check"><span class="box"></span>to share with my subjects</div><div class="check"><span class="box"></span>to protect the small ones</div><div class="check"><span class="box"></span>to celebrate with family</div></div></section><section class="draw grow s-box"><h3>Draw your royal coat of arms</h3><div class="dbox"></div></section></main>
+    <footer>
+      <div class="sig"><span class="ln"></span><label>Royal signature</label></div>
+      
+      
+      <div class="stamp"><span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l-2-30 14 12 12-20 12 20 14-12-2 30z"/><path d="M8 56h48"/><circle cx="32" cy="38" r="3"/></svg></span><b>ROYAL SEAL</b><i>Christmas 2026</i></span></div>
+    </footer>
+    <p class="hint">Print · fill in · colour · leave it by the tree or mail it to the North Pole</p>
+  </div>
+</div></body></html>

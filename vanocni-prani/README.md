@@ -1,0 +1,63 @@
+# Přání Ježíškovi / Letters to Santa — 20 tisknutelných motivů
+
+20 originálních přání k vytištění (A4), každé v **české verzi (Ježíšek)** a **anglické verzi (Santa)**.
+
+| Složka | Obsah |
+|---|---|
+| `pdf/` | 40 samostatných PDF + `_KOLEKCE-20-prani-Jeziskovi-CZ.pdf` a `_BUNDLE-20-letters-to-Santa-EN.pdf` (všech 20 v jednom souboru) |
+| `nahledy/` | PNG náhledy ve vysokém rozlišení pro e-shop / Etsy / Instagram |
+| `html/` | zdrojové stránky (lze otevřít v prohlížeči a vytisknout) |
+| `src/` | generátor: texty v `data.js`, vzhled v `style.css`, spuštění `node src/build.js` |
+
+## 20 motivů
+
+| # | CZ | EN | Hlavní háček |
+|---|---|---|---|
+| 1 | Oficiální přihláška na Seznam hodných dětí | Official Nice List Application | úřední formulář, hodnoměr 1–10 |
+| 2 | Vánoční quest: level 2026 | Christmas Quest: Level 2026 | herní styl, XP za dobré skutky, „loot list“ |
+| 3 | Řídicí středisko: mise Vánoce | Mission Control: Operation Christmas | vesmírný letový deník |
+| 4 | PŘÍSNĚ TAJNÉ: Mise Ježíšek | TOP SECRET: Mission North Pole | složka agenta, otisk prstu, tajná mapa |
+| 5 | Můj kouzelný lektvar přání | My Magic Wish Potion | přání jako ingredience lektvaru |
+| 6 | Jednorožčí snová přání | Unicorn Dream Wishes | duhový rámeček, kouzelné síly |
+| 7 | Dino výprava | Dino Expedition Wish Report | badatelský deník, ŘÁÁÁ-metr |
+| 8 | Vánoční expres — Zlatá jízdenka | Christmas Express — Golden Ticket | jízdenka do Nebeské pošty / na severní pól |
+| 9 | Moje přání ve sněžítku | My Snow Globe Wish | kreslení do sněžítka |
+| 10 | Objednávka pro Ježíškovu dílnu | Elf Workshop Order Form | technický výkres vlastní hračky |
+| 11 | Hlášení superhrdiny | Super Kid Christmas Report | komiksový styl, hrdinské činy |
+| 12 | Můj vánoční vlog — scénář | My Christmas Vlog — Storyboard | storyboard 3 záběrů + TOP 5 odpočet |
+| 13 | 24 dní laskavosti + moje přání | 24 Days of Kindness + My Wishes | adventní kalendář dobrých skutků |
+| 14 | Přání padající hvězdě | Wish Upon a Star | 3 hvězdná přání, noční obloha |
+| 15 | Perníková cukrárna | Gingerbread Bakery Order | ozdob si perníčka |
+| 16 | Spis: Případ vánočních přání | Case File: The Christmas Wishes | detektivka, svědci, fotodůkaz |
+| 17 | Vzkaz v lahvi | A Message in a Bottle | mořský motiv, Vánoce pod mořem |
+| 18 | Královský vánoční výnos | Royal Christmas Decree | královská pečeť, erb |
+| 19 | Dopis Ježíškovi (na památku) | Letter to Santa (keepsake) | časová schránka, obtisk ruky — pro rodiče |
+| 20 | Můj první dopis Ježíškovi | My First Letter to Santa | pro 2–5 let: zakroužkuj, nakresli |
+
+## Prodejní text — EN (Etsy / Shopify)
+
+**Letters to Santa — 20 Printable Christmas Wish Lists for Kids (Instant Download)**
+
+Turn writing to Santa into the most magical moment of the season. This bundle includes **20 original, ready-to-print letters** — from a *Top Secret agent dossier* and a *video-game Christmas Quest* to a *Golden Train Ticket*, *Magic Wish Potion*, *Unicorn Dreams* and a *keepsake letter with a time capsule* you'll treasure for years.
+
+- 20 unique designs, A4 PDF (also prints nicely on US Letter — choose “Fit to page”)
+- For ages 2–12, including a draw-and-circle letter for little ones who can't write yet
+- Every letter has wishes, a good-deeds checklist, a drawing space and an official stamp
+- Encourages kindness, not just wishing: “a wish for someone else”, 24 Days of Kindness
+- Print as many as you like for your own family
+
+*Digital download — no physical item will be shipped.*
+
+## Prodejní text — CZ
+
+**Přání Ježíškovi — 20 tisknutelných dopisů pro děti (PDF ke stažení)**
+
+Udělejte z psaní Ježíškovi ten nejkouzelnější okamžik Vánoc. Balíček obsahuje **20 originálních přání připravených k tisku** — od *přísně tajné složky agenta* a *herního vánočního questu* přes *zlatou jízdenku*, *kouzelný lektvar* a *jednorožčí přání* až po *dopis na památku s časovou schránkou*, který si schováte na celý život.
+
+- 20 jedinečných motivů, PDF ve formátu A4
+- Pro děti 2–12 let, včetně verze pro nejmenší, kteří ještě neumí psát
+- V každém přání: seznam přání, dobré skutky, místo na kreslení a „úřední“ razítko
+- Učí laskavosti: „přání pro někoho jiného“, 24 dní dobrých skutků
+- Tiskněte pro svou rodinu, kolikrát chcete
+
+*Digitální produkt — nic se neposílá poštou.*
