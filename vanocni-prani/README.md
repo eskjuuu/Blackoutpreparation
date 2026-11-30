@@ -84,3 +84,9 @@ a pošle ho do pokladny přes odkaz `/cart/VARIANTA:POČET?note=…`. Vybraná p
 **Deluxe:** pošlete další volné číslo z `deluxe/Wishpost-Deluxe-No-XXX.pdf` a zapište ho do `deluxe/seznam-cisel.csv`.
 
 Generování: `node src/deluxe.js` (100 unikátních PDF, 3 strany: CZ, EN, certifikát pravosti).
+
+## Gothic Deluxe (10 návrhů)
+
+`gothic/Gothic-Deluxe-XX-<návrh>-<cz|en>.pdf`: gotika × futurismus, kovové barvy, řetězy, mandaly, rozety.
+Generátor: `node src/gothic.js`. Prodává se přes Deluxe produkt (299 Kč); zvolený návrh je v poznámce objednávky
+(„Gothic Deluxe návrh: 03 Sněhová katedrála“).
