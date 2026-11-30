@@ -66,3 +66,21 @@ Udělejte z psaní Ježíškovi ten nejkouzelnější okamžik Vánoc. Balíček
 - Tiskněte pro svou rodinu, kolikrát chcete
 
 *Digitální produkt — nic se neposílá poštou.*
+
+## Prodej přes Shopify (afterblackoutstuff.myshopify.com)
+
+| Produkt | Cena | ID varianty |
+|---|---|---|
+| 1 přání | 49 Kč | 56134908805459 |
+| Balíček 10 přání | 299 Kč | 56134908870995 |
+| Balíček 30 přání | 699 Kč | 56134908903763 |
+| Deluxe limitovaná edice (100 ks, sklad 100) | 299 Kč | 56134908969299 |
+
+Web skládá košík sám: zákazník vybírá přání v 3D prstenci, web spočítá nejlevnější kombinaci balíčků
+a pošle ho do pokladny přes odkaz `/cart/VARIANTA:POČET?note=…`. Vybraná přání jsou v **poznámce objednávky**.
+
+**Vyřízení objednávky:** z poznámky zjistíte čísla přání a pošlete zákazníkovi příslušná PDF z `pdf/`
+(každé přání ve verzi `-cz.pdf` i `-en.pdf`).
+**Deluxe:** pošlete další volné číslo z `deluxe/Wishpost-Deluxe-No-XXX.pdf` a zapište ho do `deluxe/seznam-cisel.csv`.
+
+Generování: `node src/deluxe.js` (100 unikátních PDF, 3 strany: CZ, EN, certifikát pravosti).
