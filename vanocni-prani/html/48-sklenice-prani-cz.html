@@ -1,0 +1,326 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Moje sklenice přání</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Pixelify+Sans:wght@400;700&family=Exo+2:wght@400;600;800&family=Courier+Prime:wght@400;700&family=Grenze+Gotisch:wght@700&family=Baloo+2:wght@600;800&family=Grandstander:wght@700;900&family=Abril+Fatface&family=Lobster&family=Kalam:wght@400;700&family=Bangers&family=Outfit:wght@400;600;800&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Sniglet:wght@400;800&family=Bebas+Neue&family=Pacifico&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Fredoka:wght@400;600;700&display=block">
+<style>@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #ddd; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page {
+  width: 210mm; height: 297mm; padding: 8mm; overflow: hidden; position: relative;
+  background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 12.5px;
+  page-break-after: always; break-after: page;
+}
+.frame {
+  height: 100%; display: flex; flex-direction: column; gap: 3.2mm; position: relative;
+  border: 2.2mm double var(--a); border-radius: 4mm; padding: 6mm 7mm 4mm; overflow: hidden;
+  background: var(--paper);
+}
+.ic { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; }
+.ic svg { width: 100%; height: 100%; display: block; }
+
+/* Hlavička */
+header { display: flex; align-items: center; gap: 4mm; text-align: center; }
+.hicon { width: 17mm; height: 17mm; color: var(--a); flex: none; }
+.hicon.r { color: var(--b); }
+.ht { flex: 1; }
+h1 { font-family: var(--head); font-size: var(--ts); line-height: 1.05; color: var(--a); font-weight: 900; }
+.sub { margin-top: 1.6mm; font-size: 11.5px; letter-spacing: .02em; opacity: .85; font-weight: 600; }
+
+main { flex: 1; display: flex; flex-direction: column; gap: 3.4mm; min-height: 0; overflow: hidden; }
+section { display: flex; flex-direction: column; gap: 1.6mm; }
+section.grow { flex: 1; min-height: 0; }
+h3 { font-family: var(--head); font-size: 15px; color: var(--b); font-weight: 800; letter-spacing: .01em; }
+
+.grid { display: grid; gap: 2mm 6mm; }
+.c1 { grid-template-columns: 1fr; } .c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+
+.ln { display: block; flex: 1; border-bottom: 1.6px solid color-mix(in srgb, var(--ink) 55%, transparent); min-height: 8mm; }
+.field { display: flex; align-items: flex-end; gap: 2mm; }
+.field label { font-size: 11.5px; font-weight: 700; white-space: nowrap; padding-bottom: .6mm; }
+
+.check { display: flex; align-items: center; gap: 2.2mm; font-size: 12px; line-height: 1.2; }
+.box { width: 4.8mm; height: 4.8mm; border: 2px solid var(--a); border-radius: 1.2mm; flex: none; background: #fff; }
+
+.mrow { display: flex; align-items: center; gap: 1.4mm; }
+.mlab { font-size: 11px; font-weight: 700; white-space: nowrap; }
+.seg { flex: 1; height: 8mm; border: 2px solid var(--a); border-radius: 2mm; display: grid; place-items: center;
+  font-size: 10px; font-weight: 800; color: color-mix(in srgb, var(--a) 50%, transparent);
+  background: color-mix(in srgb, var(--a) calc(var(--i) * 2.5%), #fff); }
+
+.whead { display: flex; align-items: baseline; justify-content: space-between; }
+.rl { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; color: var(--a); padding-right: 1mm; }
+.wish { display: flex; align-items: flex-end; gap: 3mm; }
+.num { width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--a); color: #fff; display: grid; place-items: center;
+  font-weight: 800; font-size: 13px; flex: none; font-family: var(--head); }
+.rate { display: flex; gap: 1mm; color: var(--a); font-size: 6.5mm; flex: none; }
+
+.ruled { flex: 1; min-height: calc(var(--n) * 9.5mm);
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(9.5mm - 1.6px), color-mix(in srgb, var(--ink) 50%, transparent) calc(9.5mm - 1.6px) 9.5mm); }
+section.lines:not(.grow) .ruled { flex: none; height: calc(var(--n) * 9.5mm); }
+
+.draw .dbox { flex: 1; min-height: 34mm; border: 2.4px dashed var(--b); border-radius: 4mm; position: relative; background: #fff8; }
+.shape { position: absolute; inset: 4mm; width: calc(100% - 8mm); height: calc(100% - 8mm); color: color-mix(in srgb, var(--b) 40%, transparent); }
+.shape svg { width: 100%; height: 100%; }
+.s-cookie .shape { color: color-mix(in srgb, var(--a) 35%, transparent); }
+.s-hand .shape { opacity: .15; }
+.s-grid .dbox { background-color: #fff; background-image:
+  linear-gradient(color-mix(in srgb, var(--b) 18%, transparent) 1px, transparent 1px),
+  linear-gradient(90deg, color-mix(in srgb, var(--b) 18%, transparent) 1px, transparent 1px);
+  background-size: 5mm 5mm; }
+.s-photo .dbox { border: none; background: #fff; box-shadow: 0 0 0 1.5mm #fff, 0 0 0 calc(1.5mm + 1.5px) #0003; transform: rotate(-1deg);
+  margin: 7mm 4mm 4mm; border-bottom: 9mm solid #fff; }
+.s-photo .dbox::before, .s-photo .dbox::after { content: ''; position: absolute; top: -5mm; width: 22mm; height: 7mm; background: #e9d79a99; }
+.s-photo .dbox::before { left: -6mm; transform: rotate(-30deg); } .s-photo .dbox::after { right: -6mm; transform: rotate(30deg); }
+.s-cloud .dbox { border-radius: 18mm; border-style: dotted; border-width: 3px; }
+
+.doors { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.6mm; }
+.door { aspect-ratio: 1; border: 2px solid var(--a); border-radius: 2mm; display: grid; place-items: center; font-weight: 800;
+  font-size: 13px; color: var(--a); background: #fff; }
+.door:nth-child(odd) { border-color: var(--b); color: var(--b); }
+.note { font-size: 11px; font-style: italic; padding: 2mm 3mm; border-radius: 2mm; background: color-mix(in srgb, var(--b) 10%, transparent); }
+
+.frames { flex: 1; display: flex; gap: 4mm; min-height: 0; }
+.frame-s { flex: 1; display: flex; flex-direction: column; gap: 1.4mm; text-align: center; font-weight: 700; font-size: 12px; }
+.scr { flex: 1; min-height: 32mm; border: 2.4px solid var(--ink); border-radius: 3mm; background: #fff; position: relative; }
+.scr b { position: absolute; top: 1.5mm; left: 2mm; font-size: 11px; color: var(--a); }
+
+.srow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+.sw { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1mm; }
+.sw .big { width: 30mm; height: 30mm; color: var(--a); }
+.sw b { position: absolute; top: 12mm; font-size: 18px; color: var(--a); font-family: var(--head); }
+.sw .ln { width: 100%; flex: none; min-height: 8mm; }
+
+.picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm 5mm; }
+.pk { display: flex; flex-direction: column; align-items: center; gap: 1mm; font-weight: 600; font-size: 13px; }
+.pk .ic { width: 22mm; height: 22mm; padding: 3mm; border: 2.4px dashed var(--b); border-radius: 50%; color: var(--ink); }
+
+/* Patička */
+footer { display: flex; align-items: flex-end; gap: 6mm; }
+.sig { flex: 1; display: flex; flex-direction: column; gap: 1mm; }
+.sig.short { flex: .5; }
+.sig label, .finger label { font-size: 10.5px; font-weight: 700; opacity: .8; }
+.finger { display: flex; flex-direction: column; align-items: center; gap: 1mm; }
+.finger span { width: 17mm; height: 20mm; border: 2px dashed var(--ink); border-radius: 50% / 45%; opacity: .6; }
+.stamp { width: 29mm; height: 29mm; flex: none; border-radius: 50%; border: 2.4px solid var(--a); padding: 1.3mm; transform: rotate(-12deg);
+  color: var(--a); opacity: .9; }
+.stamp > span { width: 100%; height: 100%; border-radius: 50%; border: 1.2px dashed var(--a); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; gap: .6mm; padding: 1.5mm; }
+.stamp .ic { width: 6.5mm; height: 6.5mm; }
+.stamp b { font-family: var(--head); font-size: 9.5px; line-height: 1.05; letter-spacing: .03em; font-weight: 900; }
+.stamp i { font-size: 7.5px; font-style: normal; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.hint { text-align: center; font-size: 9px; opacity: .55; letter-spacing: .04em; margin-top: -1mm; }
+
+/* ── Specifika motivů ─────────────────────────── */
+.t-official .frame { border-color: var(--a); outline: 1.2mm solid var(--b); outline-offset: -4.5mm; }
+.t-official h1 { letter-spacing: -.01em; }
+.t-official .sub { text-transform: uppercase; font-size: 9.5px; letter-spacing: .12em; }
+
+/* tmavý pruh v hlavičce: pixel, space, night */
+.t-pixel header, .t-space header, .t-night header { margin: -6mm -7mm 0; padding: 6mm 7mm 5mm; background: var(--band); color: #fff; }
+.t-pixel .sub, .t-space .sub, .t-night .sub { color: #fff; opacity: .9; }
+.t-space header, .t-night header { background-image:
+  radial-gradient(1.2px 1.2px at 12% 20%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 30% 75%, #fff 50%, transparent),
+  radial-gradient(1px 1px at 48% 30%, #fff 50%, transparent), radial-gradient(1.6px 1.6px at 66% 82%, #fff 50%, transparent),
+  radial-gradient(1px 1px at 80% 18%, #fff 50%, transparent), radial-gradient(1.3px 1.3px at 92% 60%, #fff 50%, transparent),
+  radial-gradient(1px 1px at 22% 50%, #fffa 50%, transparent), radial-gradient(1px 1px at 58% 58%, #fffa 50%, transparent); }
+.t-pixel .frame { border: 2mm solid var(--band); border-radius: 0; box-shadow: inset 0 0 0 1.2mm var(--a); }
+.t-pixel header { background-image: repeating-linear-gradient(90deg, #ffffff08 0 4mm, transparent 4mm 8mm); }
+.t-pixel h1 { color: #ffd84d; text-shadow: 3px 3px 0 var(--a); }
+.t-pixel .num, .t-pixel .box, .t-pixel .dbox, .t-pixel .seg { border-radius: 0; }
+.t-pixel .dbox { border-style: solid; border-width: 3px; }
+.t-space .frame { border: 1.6mm solid var(--band); }
+.t-space h1 { color: #fff; text-transform: uppercase; letter-spacing: .04em; }
+.t-space .hicon.l { color: var(--a); } .t-space .hicon.r { color: #9aa6ff; }
+.t-night .frame { border: 1.6mm solid var(--band); }
+.t-night h1 { color: #ffd76a; font-style: italic; }
+.t-night .hicon { color: #ffd76a; }
+
+.t-secret .frame { border: 2px solid var(--ink); border-radius: 1mm 6mm 1mm 1mm; }
+.t-secret .frame::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(-45deg, transparent 0 9mm, #0000000a 9mm 18mm); }
+.t-secret h1 { color: var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.t-secret h1::first-line { color: var(--a); }
+.t-secret .box { border-radius: 0; border-color: var(--ink); }
+.t-secret .num { border-radius: 0; background: var(--ink); }
+.t-secret .stamp { border-radius: 2mm; transform: rotate(-8deg); width: 34mm; }
+.t-secret .stamp > span { border-radius: 1mm; }
+
+.t-potion .frame { border-color: var(--a); background: radial-gradient(circle at 85% 8%, #e8d6ff 0 18mm, transparent 18.2mm), var(--paper); }
+.t-potion h1 { background: linear-gradient(90deg, var(--a), var(--b)); -webkit-background-clip: text; color: transparent; }
+
+.t-unicorn .frame { border: 2mm solid transparent; border-radius: 8mm;
+  background: linear-gradient(var(--paper), var(--paper)) padding-box,
+              linear-gradient(135deg, #ff7eb6, #ffc36b, #fff36b, #7ef0a7, #6fc6ff, #b48cff) border-box; }
+.t-unicorn h1 { background: linear-gradient(90deg, #ff5fae, #b06bff 50%, #4fb0ff); -webkit-background-clip: text; color: transparent; }
+.t-unicorn .num { background: linear-gradient(135deg, #ff7eb6, #b48cff); }
+
+.t-dino .frame { border: 2mm solid var(--b); border-radius: 6mm; box-shadow: inset 0 0 0 1mm #f4f8e8, inset 0 0 0 1.6mm var(--a); }
+.t-dino h1 { color: var(--b); text-shadow: 2px 2px 0 #e0742b55; }
+
+.t-ticket .frame { border: 2px dashed var(--a); border-radius: 2mm;
+  background: radial-gradient(circle at 0 38%, #ddd 0 6mm, transparent 6.2mm), radial-gradient(circle at 100% 38%, #ddd 0 6mm, transparent 6.2mm),
+              linear-gradient(180deg, #fff1b8, var(--paper) 30%); }
+.t-ticket header { border-bottom: 2px dashed var(--a); padding-bottom: 4mm; }
+.t-ticket h1 { color: var(--b); }
+.t-ticket .sub { text-transform: uppercase; font-size: 9.5px; letter-spacing: .1em; }
+.t-ticket .stamp { border-style: dotted; }
+
+.t-globe .frame { border-color: var(--a);
+  background-image: radial-gradient(#2f7fc125 1.6px, transparent 2px); background-size: 7mm 7mm; }
+.t-globe .s-globe .dbox { border: none; background: transparent; }
+.t-globe .s-globe .shape { color: var(--a); inset: 0; width: 100%; height: 100%; }
+
+.t-blueprint .frame { border: 1.4mm solid var(--a); border-radius: 1mm;
+  background-image: linear-gradient(#1f6fd112 1px, transparent 1px), linear-gradient(90deg, #1f6fd112 1px, transparent 1px);
+  background-size: 6mm 6mm; }
+.t-blueprint h1 { color: var(--ink); }
+.t-blueprint .num { background: var(--ink); border-radius: 1mm; }
+
+.t-comic .frame { border: 1.6mm solid #111; border-radius: 2mm; box-shadow: inset 2mm 2mm 0 var(--y); }
+.t-comic header { background: radial-gradient(#ffd40066 1.4px, transparent 1.8px) 0 0/3.5mm 3.5mm; margin: -6mm -7mm 0; padding: 6mm 7mm 4mm; border-bottom: 1.2mm solid #111; }
+.t-comic h1 { color: var(--a); -webkit-text-stroke: 1.4px #111; text-shadow: 3px 3px 0 #111; letter-spacing: .02em; }
+.t-comic .hicon.l { color: var(--y); filter: drop-shadow(2px 2px 0 #111); }
+.t-comic h3 { font-size: 19px; color: var(--b); letter-spacing: .04em; }
+.t-comic .dbox, .t-comic .box { border-style: solid; border-color: #111; }
+.t-comic .dbox { box-shadow: 2mm 2mm 0 #111; border-width: 2.4px; }
+
+.t-creator .frame { border: none; border-radius: 6mm; box-shadow: inset 0 0 0 1.2mm var(--ink); }
+.t-creator header { justify-content: flex-start; text-align: left; }
+.t-creator .hicon.l { color: var(--a); width: 20mm; height: 20mm; }
+.t-creator .hicon.r { display: none; }
+.t-creator h1 { color: var(--ink); letter-spacing: -.02em; font-weight: 800; }
+.t-creator .sub { color: var(--b); }
+.t-creator section { background: #f4f2fb; border-radius: 4mm; padding: 3mm 4mm; }
+.t-creator .num { background: var(--ink); border-radius: 2mm; }
+.t-creator .scr { border-radius: 4mm; }
+.t-creator .scr::after { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 0; height: 0;
+  border-left: 7mm solid #ff2e4d33; border-top: 4.5mm solid transparent; border-bottom: 4.5mm solid transparent; }
+
+.t-kindness .frame { border-color: var(--a); }
+.t-kindness .ruled, .t-kindness .check { font-size: 14px; }
+
+.t-ginger .frame { border: 2mm solid var(--a); border-radius: 8mm;
+  box-shadow: inset 0 0 0 1.4mm var(--paper), inset 0 0 0 2.4mm #fff, inset 0 0 0 3mm var(--b); }
+.t-ginger h1 { color: var(--a); }
+.t-ginger .s-cookie .dbox { border-color: var(--a); }
+
+.t-detective .frame { border: 2px solid var(--ink); border-radius: 0; box-shadow: inset 0 0 0 2.5mm var(--paper), inset 0 0 0 3mm var(--ink); }
+.t-detective h1 { color: var(--ink); letter-spacing: .05em; }
+.t-detective h3 { font-family: 'Bebas Neue'; font-size: 18px; letter-spacing: .06em; color: var(--a); }
+.t-detective .num { border-radius: 0; background: var(--a); }
+.t-detective .stamp { border-radius: 2mm; width: 34mm; transform: rotate(8deg); }
+.t-detective .stamp > span { border-radius: 1mm; }
+
+.t-ocean .frame { border: 2mm solid var(--a); border-radius: 8mm;
+  background: linear-gradient(180deg, var(--paper) 78%, #d2f1ee); }
+.t-ocean h1 { color: var(--ink); font-weight: 400; }
+.t-ocean h3 { color: var(--a); }
+.t-ocean .num { background: var(--b); }
+
+.t-royal .frame { border: 2.4mm double var(--b); border-radius: 2mm; box-shadow: inset 0 0 0 1.6mm var(--paper), inset 0 0 0 2.2mm var(--a); }
+.t-royal h1 { color: var(--a); letter-spacing: .02em; }
+.t-royal .hicon { color: var(--b); }
+.t-royal h3 { font-style: italic; color: var(--a); font-size: 16px; }
+.t-royal .num { background: var(--b); }
+.t-royal .stamp { background: radial-gradient(circle, #a8213a, #7a1426); color: #f7e1b0; border-color: #7a1426; }
+.t-royal .stamp > span { border-color: #f7e1b099; }
+
+.t-vintage .frame { border: 3mm solid transparent; border-radius: 1mm;
+  background: linear-gradient(var(--paper), var(--paper)) padding-box,
+    repeating-linear-gradient(-45deg, var(--a) 0 6mm, #fff 6mm 9mm, var(--b) 9mm 15mm, #fff 15mm 18mm) border-box; }
+.t-vintage h1 { font-style: italic; color: var(--a); font-weight: 700; }
+.t-vintage h3 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: var(--b); }
+.t-vintage .ruled { font-family: 'Lora'; }
+.t-vintage .stamp { background: radial-gradient(circle at 40% 35%, #d23a3a, #8e1414); color: #ffe9d6; border: none; width: 26mm; height: 26mm; }
+.t-vintage .stamp > span { border-color: #ffe9d688; }
+
+.t-toddler { font-size: 14px; }
+.t-toddler .frame { border: 2.4mm dashed var(--a); border-radius: 10mm; }
+.t-toddler h1 { color: var(--b); }
+.t-toddler h3 { font-size: 18px; color: var(--a); }
+.t-toddler .field label { font-size: 15px; }
+.t-toddler .frame-s { font-size: 15px; }
+.t-toddler .scr { border-style: dashed; border-color: var(--b); border-radius: 6mm; }
+
+/* ── Nové sekce (motivy 21–70) ───────────────── */
+.story:not(.grow) .scr { min-height: 24mm; flex: none; height: 24mm; }
+.story:not(.grow) .frames { flex: none; }
+.board { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr); gap: 2.4mm; min-height: 60mm; }
+.cell { border: 2.4px solid var(--b); border-radius: 3mm; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: var(--b); background: #fff; }
+.cell:nth-child(3n) { border-color: var(--a); color: var(--a); }
+.cell.sp { background: color-mix(in srgb, var(--a) 12%, #fff); }
+.cell .ic { width: 7mm; height: 7mm; }
+.bgrid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 0; border: 2.4px solid var(--a); border-radius: 3mm; overflow: hidden; min-height: 80mm; }
+.bgrid span { border: 1px solid color-mix(in srgb, var(--a) 40%, transparent); display: grid; place-items: center; text-align: center; padding: 2mm; font-weight: 700; font-size: 12.5px; background: #fff; }
+.bgrid span:nth-child(9) { background: color-mix(in srgb, var(--b) 18%, #fff); color: var(--b); font-size: 15px; }
+.cgrid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 3mm; }
+.cp { border: 2px dashed var(--a); border-radius: 3mm; padding: 2.5mm 3.5mm; display: flex; flex-direction: column; gap: 1mm; background: #fff; position: relative; }
+.cp .ic { position: absolute; right: 3mm; top: 3mm; width: 8mm; height: 8mm; color: var(--b); }
+.cp b { font-family: var(--head); font-size: 15px; color: var(--a); padding-right: 10mm; }
+.cp i { font-size: 10px; font-style: normal; opacity: .7; order: 3; }
+.cp .ln { order: 4; min-height: 6mm; flex: none; }
+.chat { gap: 2.4mm; justify-content: space-around; }
+.bub { max-width: 78%; border-radius: 5mm; padding: 3mm 4.5mm; font-size: 14px; }
+.bub.in { background: color-mix(in srgb, var(--a) 14%, #fff); border-bottom-left-radius: 1mm; align-self: flex-start; font-weight: 600; }
+.bub.out { align-self: flex-end; width: 70%; border: 2px solid var(--a); border-bottom-right-radius: 1mm; display: flex; flex-direction: column; padding-top: 0; }
+.bub.out .ln { min-height: 8mm; }
+.crow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+.cd { display: flex; flex-direction: column; align-items: center; gap: 1mm; font-weight: 700; font-size: 12px; color: var(--b); }
+.cd svg { width: 15mm; height: 32mm; color: var(--a); }
+.cd .ln { width: 100%; flex: none; min-height: 8mm; }
+.ftab { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; border: 2px solid var(--a); border-radius: 3mm; overflow: hidden; }
+.ftab b { background: var(--a); color: #fff; padding: 1.6mm 3mm; font-size: 12px; }
+.ftab span { height: 11mm; border-top: 1px solid color-mix(in srgb, var(--a) 35%, transparent); border-left: 1px solid color-mix(in srgb, var(--a) 20%, transparent); background: #fff; }
+
+/* Nové motivy */
+.t-pirate .frame { border: 2px solid #8b5a2b; border-radius: 3mm 9mm 4mm 10mm; box-shadow: inset 0 0 18mm #c79a5a88; background: radial-gradient(circle at 20% 15%, #f8ecd0, transparent 60%), var(--paper); }
+.t-pirate h1 { color: var(--a); }
+.t-pirate .s-map .dbox { border-color: #8b5a2b; background: #fbf0d6; }
+.t-pirate .s-map .shape { color: #8b3a1a99; }
+.t-passport .frame { border: 1.6mm solid var(--a); border-radius: 5mm; background-image: repeating-radial-gradient(circle at 50% 120%, transparent 0 3mm, #2d3a8c0d 3mm 3.4mm); }
+.t-passport h1 { color: var(--a); letter-spacing: .03em; }
+.t-passport .sub { text-transform: uppercase; letter-spacing: .14em; font-size: 9.5px; }
+.t-passport .field label { text-transform: uppercase; font-size: 9.5px; letter-spacing: .1em; color: var(--b); }
+.t-passport .s-photo .dbox { width: 44mm; align-self: center; flex: 1; }
+.t-news .frame { border: 1px solid #151515; border-radius: 0; box-shadow: inset 0 0 0 2mm var(--paper), inset 0 0 0 2.4mm #151515; }
+.t-news header { border-bottom: 3px double #151515; padding-bottom: 3mm; }
+.t-news .hicon { width: 12mm; height: 12mm; color: #151515; }
+.t-news h1 { color: #151515; font-weight: 900; letter-spacing: -.01em; }
+.t-news .sub { border-top: 1px solid #151515; padding-top: 1.4mm; font-family: 'Lora'; font-style: italic; }
+.t-news h3 { font-family: 'Playfair Display'; font-size: 17px; color: var(--b); text-transform: uppercase; letter-spacing: .03em; }
+.t-news .num { border-radius: 0; background: #151515; }
+.t-phone .frame { border: 3.2mm solid #111827; border-radius: 12mm; padding-top: 10mm; }
+.t-phone .frame::before { content: ''; position: absolute; top: 2.6mm; left: 50%; transform: translateX(-50%); width: 28mm; height: 5mm; border-radius: 3mm; background: #111827; }
+.t-phone header { justify-content: flex-start; text-align: left; border-bottom: 1px solid #e5e7eb; padding-bottom: 3mm; }
+.t-phone .hicon.l { width: 13mm; height: 13mm; padding: 2.4mm; border-radius: 50%; background: var(--a); color: #fff; }
+.t-phone .hicon.r { display: none; }
+.t-phone h1 { color: #111827; font-weight: 800; }
+.t-phone .sub { color: var(--b); }
+.t-phone .num { background: var(--a); border-radius: 2.5mm; }
+.t-minimal .frame { border: 1px solid #2b262233; border-radius: 0; }
+.t-minimal header { justify-content: flex-start; text-align: left; }
+.t-minimal .hicon { width: 10mm; height: 10mm; color: var(--a); }
+.t-minimal .hicon.r { display: none; }
+.t-minimal h1 { color: var(--ink); font-weight: 700; font-style: italic; letter-spacing: -.02em; }
+.t-minimal h3 { font-family: var(--body); font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: var(--a); font-weight: 600; }
+.t-minimal .num { background: transparent; color: var(--a); border: 1.5px solid var(--a); }
+.t-minimal .box { border-radius: 50%; border-width: 1.5px; }
+.t-minimal .dbox { border-style: solid; border-width: 1px; border-radius: 0; }
+</style></head><body><div class="page t-globe" style="--paper:#fbf8ff;--ink:#2f2350;--a:#7a5cff;--b:#ff9f1c;--head:'Pacifico', cursive;--body:'Nunito', sans-serif;--ts:36px;--band:#7a5cff;--y:#ff9f1c">
+  <div class="frame">
+    <header>
+      <span class="ic hicon l"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 4h12v10l6 8v34a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V22l6-8z"/><path d="M24 34h16M24 42h12"/></svg></span>
+      <div class="ht"><h1>Moje sklenice přání</h1><p class="sub">Napiš přání na proužky, vybarvi sklenici a zavři víčko</p></div>
+      <span class="ic hicon r"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span>
+    </header>
+    <main><section class="fields"><div class="grid c2"><div class="field"><label>Jméno</label><span class="ln"></span></div><div class="field"><label>Věk</label><span class="ln"></span></div></div></section><section class="draw grow s-jar"><h3>Vybarvi sklenici a nakresli do ní třpytky</h3><div class="dbox"><svg class="shape" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="64" y="8" width="72" height="22" rx="6"/><path d="M70 30v14C40 54 36 70 36 96v92c0 14 10 24 24 24h80c14 0 24-10 24-24V96c0-26-4-42-34-52V30"/><path d="M56 96c10-6 20-6 30 0" opacity=".5"/></svg></div></section><section class="wishes"><div class="whead"><h3>Proužky s přáními</h3><span class="rl">třpytky</span></div><div class="wish"><span class="num">1</span><span class="ln"></span><span class="rate"><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span></span></div><div class="wish"><span class="num">2</span><span class="ln"></span><span class="rate"><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span></span></div><div class="wish"><span class="num">3</span><span class="ln"></span><span class="rate"><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span></span></div><div class="wish"><span class="num">4</span><span class="ln"></span><span class="rate"><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span></span></div><div class="wish"><span class="num">5</span><span class="ln"></span><span class="rate"><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l8.2 17.4 19 2.3-14 13.1 3.7 18.8L32 47.3 15.1 56.6l3.7-18.8-14-13.1 19-2.3z" fill="currentColor"/></svg></span></span></div></section><section class="lines"><h3>Kdo otevře sklenici na Štědrý den?</h3><div class="ruled" style="--n:1"></div></section></main>
+    <footer>
+      <div class="sig"><span class="ln"></span><label>Podpis</label></div>
+      
+      
+      <div class="stamp"><span><span class="ic "><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 4h12v10l6 8v34a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V22l6-8z"/><path d="M24 34h16M24 42h12"/></svg></span><b>ZAPEČETĚNO</b><i>Vánoce 2026</i></span></div>
+    </footer>
+    <p class="hint">Vytiskni · vyplň · vybarvi · nech za oknem nebo pod stromečkem pro Ježíška</p>
+  </div>
+</div></body></html>

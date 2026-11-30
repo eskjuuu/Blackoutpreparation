@@ -4,7 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const ICONS = require('./icons');
-const DATA = require('./data');
+const DATA = [...require('./data'), ...require('./data2')];
+const ONLY = process.env.ONLY; // např. ONLY=21 pro rychlý test
 
 const ROOT = path.join(__dirname, '..');
 const OUT = { html: path.join(ROOT, 'html'), pdf: path.join(ROOT, 'pdf'), png: path.join(ROOT, 'nahledy') };
@@ -14,6 +15,11 @@ const FONTS = 'Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,700;
 
 // ── Témata ────────────────────────────────────────────────
 const T = {
+  pirate:    { paper: '#f3e3bf', ink: '#3b2a14', a: '#8b3a1a', b: '#1f4e5f', head: "'Grenze Gotisch', serif", body: "'Kalam', cursive", ts: 40 },
+  passport:  { paper: '#f3f1fa', ink: '#1e2147', a: '#6b1d3a', b: '#2d3a8c', head: "'Cinzel Decorative', serif", body: "'Nunito', sans-serif", ts: 26 },
+  news:      { paper: '#f7f4ec', ink: '#151515', a: '#151515', b: '#a31d1d', head: "'Playfair Display', serif", body: "'Lora', serif", ts: 50 },
+  phone:     { paper: '#ffffff', ink: '#111827', a: '#2f80ed', b: '#27ae60', head: "'Outfit', sans-serif", body: "'Outfit', sans-serif", ts: 30 },
+  minimal:   { paper: '#f7f3ee', ink: '#2b2622', a: '#b5838d', b: '#6d6875', head: "'Fraunces', serif", body: "'Outfit', sans-serif", ts: 44 },
   official:  { paper: '#fbf7ee', ink: '#1f2a44', a: '#b3202a', b: '#1f6b4a', head: "'Fraunces', serif", body: "'Nunito', sans-serif", ts: 30 },
   pixel:     { paper: '#f5f2ff', ink: '#241c4f', a: '#ff3d6e', b: '#16b98a', head: "'Pixelify Sans', monospace", body: "'Pixelify Sans', monospace", ts: 34, band: '#1d1840' },
   space:     { paper: '#f3f6ff', ink: '#12204a', a: '#ff7a1a', b: '#5b6cff', head: "'Exo 2', sans-serif", body: "'Exo 2', sans-serif", ts: 30, band: '#0e1838' },
@@ -70,12 +76,40 @@ function section(sec, lang, th) {
       if (sec.shape === 'globe') inner = `<svg class="shape" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid meet"><circle cx="100" cy="95" r="88" fill="none" stroke="currentColor" stroke-width="3"/><path d="M40 178 Q100 196 160 178 L172 214 H28 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M48 52 Q60 30 82 22" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/></svg>`;
       if (sec.shape === 'bottle') inner = `<svg class="shape" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid meet"><path d="M80 8h40M86 8v52L30 180c-8 18 4 32 22 32h96c18 0 30-14 22-32L114 60V8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M58 128h84" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/></svg>`;
       if (sec.shape === 'cookie') inner = `<span class="shape">${ICONS.gingerbread}</span>`;
+      const SV = (b) => `<svg class="shape" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">${b}</svg>`;
+      if (sec.shape === 'map') inner = SV('<path d="M20 190 Q50 140 40 110 T80 60 Q120 70 130 110 T170 40" stroke-dasharray="8 8"/><path d="M160 30l20 20M180 30l-20 20" stroke-width="5"/><circle cx="30" cy="30" r="16"/><path d="M30 10v40M10 30h40"/><text x="25" y="9" font-size="10" fill="currentColor" stroke="none">N</text>');
+      if (sec.shape === 'jar') inner = SV('<rect x="64" y="8" width="72" height="22" rx="6"/><path d="M70 30v14C40 54 36 70 36 96v92c0 14 10 24 24 24h80c14 0 24-10 24-24V96c0-26-4-42-34-52V30"/><path d="M56 96c10-6 20-6 30 0" opacity=".5"/>');
+      if (sec.shape === 'balloon') inner = SV('<path d="M100 8C52 8 28 44 28 80c0 42 40 70 58 90h28c18-20 58-48 58-90 0-36-24-72-72-72z"/><path d="M100 8c-24 30-24 132-14 162M100 8c24 30 24 132 14 162M30 80h140"/><path d="M86 170l-6 18M114 170l6 18"/><rect x="76" y="188" width="48" height="26" rx="4"/>');
+      if (sec.shape === 'snowman') inner = SV('<circle cx="100" cy="46" r="30"/><circle cx="100" cy="112" r="40"/><circle cx="100" cy="178" r="0"/><ellipse cx="100" cy="186" rx="56" ry="30"/><path d="M62 106l-34-24M138 106l34-24"/><path d="M70 14h60M80 14V0" opacity=".35"/>');
+      if (sec.shape === 'xtree') inner = SV('<path d="M100 14l26 40h-12l30 44h-14l34 50h-14l30 44H20l30-44H36l34-50H56l30-44H74z"/><rect x="88" y="192" width="24" height="24"/><circle cx="100" cy="70" r="10"/><circle cx="78" cy="118" r="11"/><circle cx="124" cy="112" r="11"/><circle cx="64" cy="170" r="12"/><circle cx="104" cy="160" r="12"/><circle cx="142" cy="170" r="12"/><path d="M100 2l4 8h-8z"/>');
+      if (sec.shape === 'stocking') inner = SV('<rect x="56" y="6" width="84" height="30" rx="8"/><path d="M62 36v100c0 20-40 28-40 56 0 18 18 26 40 20l60-20c20-8 18-30 18-48V36"/>');
       if (sec.shape === 'hand') inner = `<span class="shape hand">${ICONS.heart}</span>`;
       return `<section class="draw${g} s-${sec.shape}"${st}>${title}<div class="dbox">${inner}</div></section>`;
     }
     case 'tracker':
       return `<section class="tracker">${title}<div class="doors">${Array.from({ length: sec.n }, (_, i) =>
         `<span class="door">${i + 1}</span>`).join('')}</div></section>`;
+    case 'path': {
+      const cells = Array.from({ length: sec.n }, (_, i) => {
+        const r = Math.floor(i / 6), c = r % 2 ? 5 - (i % 6) : i % 6;
+        const lab = i === 0 ? 'START' : i === sec.n - 1 ? (lang === 'cz' ? 'CÍL' : 'FINISH') : i + 1;
+        const sp = [4, 9, 14, 19].includes(i) ? ' sp' : '';
+        return `<span class="cell${sp}" style="grid-row:${r + 1};grid-column:${c + 1}">${sp ? icon('star') : ''}<b>${lab}</b></span>`;
+      }).join('');
+      return `<section class="path grow">${title}<div class="board">${cells}</div></section>`;
+    }
+    case 'bingo':
+      return `<section class="bingo grow">${title}<div class="bgrid">${sec.items[lang].map((x) => `<span>${esc(x)}</span>`).join('')}</div></section>`;
+    case 'coupons':
+      return `<section class="coupons grow">${title}<div class="cgrid">${sec.items[lang].map((x) => `<div class="cp">${icon('gift')}<b>${esc(x)}</b><span class="ln"></span><i>${lang === 'cz' ? 'pro:' : 'for:'}</i></div>`).join('')}</div></section>`;
+    case 'chat':
+      return `<section class="chat grow">${sec.items[lang].map((m) => `<div class="bub in">${esc(m)}</div><div class="bub out"><span class="ln"></span><span class="ln"></span></div>`).join('')}</section>`;
+    case 'candles':
+      return `<section class="candles">${title}<div class="crow">${sec.items[lang].map((x, i) => `<div class="cd"><svg viewBox="0 0 40 90"><path d="M20 4c6 8 6 14 0 18-6-4-6-10 0-18z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="26" width="20" height="58" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 22v4" stroke="currentColor" stroke-width="2"/></svg><b>${esc(x)}</b><span class="ln"></span><span class="ln"></span></div>`).join('')}</div></section>`;
+    case 'family': {
+      const h = sec.heads[lang];
+      return `<section class="family">${title}<div class="ftab"><b>${esc(h[0])}</b><b>${esc(h[1])}</b><b>${esc(h[2])}</b>${Array.from({ length: sec.n }, () => '<span></span><span></span><span></span>').join('')}</div></section>`;
+    }
     case 'storyboard':
       return `<section class="story${grow}">${title}<div class="frames">${sec.captions[lang].map((c, i) =>
         `<div class="frame-s"><div class="scr"><b>${i + 1}</b></div><span>${esc(c)}</span></div>`).join('')}</div></section>`;
@@ -97,7 +131,7 @@ const FOOT = {
 };
 
 function page(d, lang) {
-  const th = T[d.theme];
+  const th = { ...T[d.theme], ...(d.pal || {}) };
   const f = d.footer;
   return `<div class="page t-${d.theme}" style="--paper:${th.paper};--ink:${th.ink};--a:${th.a};--b:${th.b};--head:${th.head};--body:${th.body};--ts:${th.ts}px;--band:${th.band || th.a};--y:${th.y || th.b}">
   <div class="frame">
@@ -130,7 +164,7 @@ const doc = (pagesHtml, title) => `<!doctype html><html><head><meta charset="utf
   const problems = [];
   for (const lang of ['cz', 'en']) {
     const all = [];
-    for (const d of DATA) {
+    for (const d of DATA.filter((x) => !ONLY || x.id.startsWith(ONLY))) {
       const html = page(d, lang);
       all.push(html);
       const name = `${d.id}-${lang}`;
@@ -148,11 +182,12 @@ const doc = (pagesHtml, title) => `<!doctype html><html><head><meta charset="utf
       await p.screenshot({ path: path.join(OUT.png, `${name}.png`) });
       await p.pdf({ path: path.join(OUT.pdf, `${name}.pdf`), format: 'A4', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
     }
+    if (ONLY) continue;
     const bundle = path.join(OUT.html, `_vse-${lang}.html`);
-    fs.writeFileSync(bundle, doc(all.join('\n'), lang === 'cz' ? 'Přání Ježíškovi — kolekce 20' : 'Letters to Santa — 20 collection'));
+    fs.writeFileSync(bundle, doc(all.join('\n'), lang === 'cz' ? 'Přání Ježíškovi — kolekce 70' : 'Letters to Santa — 70 collection'));
     await p.goto('file://' + bundle, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
-    await p.pdf({ path: path.join(OUT.pdf, lang === 'cz' ? '_KOLEKCE-20-prani-Jeziskovi-CZ.pdf' : '_BUNDLE-20-letters-to-Santa-EN.pdf'), format: 'A4', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
+    await p.pdf({ path: path.join(OUT.pdf, lang === 'cz' ? '_KOLEKCE-70-prani-Jeziskovi-CZ.pdf' : '_BUNDLE-70-letters-to-Santa-EN.pdf'), format: 'A4', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
   }
   await browser.close();
   console.log(problems.length ? 'PROBLÉMY:\n' + problems.join('\n') : 'OK — vše se vejde');

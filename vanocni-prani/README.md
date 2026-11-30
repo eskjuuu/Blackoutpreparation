@@ -1,15 +1,16 @@
-# Přání Ježíškovi / Letters to Santa — 20 tisknutelných motivů
+# Přání Ježíškovi / Letters to Santa — 70 tisknutelných motivů
 
-20 originálních přání k vytištění (A4), každé v **české verzi (Ježíšek)** a **anglické verzi (Santa)**.
+70 originálních přání k vytištění (A4), každé v **české verzi (Ježíšek)** a **anglické verzi (Santa)**.
 
 | Složka | Obsah |
 |---|---|
-| `pdf/` | 40 samostatných PDF + `_KOLEKCE-20-prani-Jeziskovi-CZ.pdf` a `_BUNDLE-20-letters-to-Santa-EN.pdf` (všech 20 v jednom souboru) |
+| `pdf/` | 140 samostatných PDF + `_KOLEKCE-70-prani-Jeziskovi-CZ.pdf` a `_BUNDLE-70-letters-to-Santa-EN.pdf` (všech 70 v jednom souboru) |
+| `web/` | prodejní web se 3D scrollováním (`index.html`, `letters.json`, `img/`). Odkazy na platbu se vkládají do `CONFIG` na začátku skriptu v `index.html` |
 | `nahledy/` | PNG náhledy ve vysokém rozlišení pro e-shop / Etsy / Instagram |
 | `html/` | zdrojové stránky (lze otevřít v prohlížeči a vytisknout) |
-| `src/` | generátor: texty v `data.js`, vzhled v `style.css`, spuštění `node src/build.js` |
+| `src/` | generátor: texty v `data.js` (1–20) a `data2.js` (21–70), vzhled v `style.css`; spuštění `node src/build.js` a pak `node src/site-data.js` pro web |
 
-## 20 motivů
+## Motivy 1–20
 
 | # | CZ | EN | Hlavní háček |
 |---|---|---|---|
@@ -34,13 +35,17 @@
 | 19 | Dopis Ježíškovi (na památku) | Letter to Santa (keepsake) | časová schránka, obtisk ruky — pro rodiče |
 | 20 | Můj první dopis Ježíškovi | My First Letter to Santa | pro 2–5 let: zakroužkuj, nakresli |
 
+## Motivy 21–70
+
+Pirátská mapa, Tučňáčí pošta, Robotí továrna, Smlouva sportovní hvězdy, Program představení, Moje album, Menu šéfkuchaře, Laboratorní protokol, Vílí zahrada, Dračí přání, Rytířská výprava, Akademie kouzel, Záchranná stanice, Přání mazlíčka, Farma, Stavební povolení, Hasičský zásah, Palubní lístek, Cestovní pas, Pohlednice, Vánoční noviny, Předpověď počasí, Recept na Vánoce, Desková hra, Bingo dobrých skutků, Kupóny pro rodinu, Děkovný dopis, Sklenice přání, Balónová pošta, Polární výprava, Katalog hraček, Filmový plakát, Titulní strana časopisu, Chat s Ježíškem, Aplikace Přání, Příspěvek pro Ježíška, Velká cena Vánoc, Koňská stáj, Kočičí přání, Psí přání, Lesní zvířátka, Sněhulák, Stromeček, Punčocha, Adventní věnec, Kouzelné zvyky, Rodinný seznam, Dopis sourozenců, Wishlist pro náctileté, Zimní seznam zážitků.
+
 ## Prodejní text — EN (Etsy / Shopify)
 
-**Letters to Santa — 20 Printable Christmas Wish Lists for Kids (Instant Download)**
+**Letters to Santa — 70 Printable Christmas Wish Lists for Kids (Instant Download)**
 
-Turn writing to Santa into the most magical moment of the season. This bundle includes **20 original, ready-to-print letters** — from a *Top Secret agent dossier* and a *video-game Christmas Quest* to a *Golden Train Ticket*, *Magic Wish Potion*, *Unicorn Dreams* and a *keepsake letter with a time capsule* you'll treasure for years.
+Turn writing to Santa into the most magical moment of the season. This bundle includes **70 original, ready-to-print letters** — from a *Top Secret agent dossier* and a *video-game Christmas Quest* to a *Golden Train Ticket*, *Magic Wish Potion*, *Unicorn Dreams* and a *keepsake letter with a time capsule* you'll treasure for years.
 
-- 20 unique designs, A4 PDF (also prints nicely on US Letter — choose “Fit to page”)
+- 70 unique designs, A4 PDF (also prints nicely on US Letter — choose “Fit to page”)
 - For ages 2–12, including a draw-and-circle letter for little ones who can't write yet
 - Every letter has wishes, a good-deeds checklist, a drawing space and an official stamp
 - Encourages kindness, not just wishing: “a wish for someone else”, 24 Days of Kindness
@@ -50,11 +55,11 @@ Turn writing to Santa into the most magical moment of the season. This bundle in
 
 ## Prodejní text — CZ
 
-**Přání Ježíškovi — 20 tisknutelných dopisů pro děti (PDF ke stažení)**
+**Přání Ježíškovi — 70 tisknutelných dopisů pro děti (PDF ke stažení)**
 
-Udělejte z psaní Ježíškovi ten nejkouzelnější okamžik Vánoc. Balíček obsahuje **20 originálních přání připravených k tisku** — od *přísně tajné složky agenta* a *herního vánočního questu* přes *zlatou jízdenku*, *kouzelný lektvar* a *jednorožčí přání* až po *dopis na památku s časovou schránkou*, který si schováte na celý život.
+Udělejte z psaní Ježíškovi ten nejkouzelnější okamžik Vánoc. Balíček obsahuje **70 originálních přání připravených k tisku** — od *přísně tajné složky agenta* a *herního vánočního questu* přes *zlatou jízdenku*, *kouzelný lektvar* a *jednorožčí přání* až po *dopis na památku s časovou schránkou*, který si schováte na celý život.
 
-- 20 jedinečných motivů, PDF ve formátu A4
+- 70 jedinečných motivů, PDF ve formátu A4
 - Pro děti 2–12 let, včetně verze pro nejmenší, kteří ještě neumí psát
 - V každém přání: seznam přání, dobré skutky, místo na kreslení a „úřední“ razítko
 - Učí laskavosti: „přání pro někoho jiného“, 24 dní dobrých skutků

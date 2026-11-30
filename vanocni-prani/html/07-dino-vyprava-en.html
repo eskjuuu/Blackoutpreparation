@@ -242,6 +242,71 @@ footer { display: flex; align-items: flex-end; gap: 6mm; }
 .t-toddler .field label { font-size: 15px; }
 .t-toddler .frame-s { font-size: 15px; }
 .t-toddler .scr { border-style: dashed; border-color: var(--b); border-radius: 6mm; }
+
+/* ── Nové sekce (motivy 21–70) ───────────────── */
+.story:not(.grow) .scr { min-height: 24mm; flex: none; height: 24mm; }
+.story:not(.grow) .frames { flex: none; }
+.board { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr); gap: 2.4mm; min-height: 60mm; }
+.cell { border: 2.4px solid var(--b); border-radius: 3mm; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: var(--b); background: #fff; }
+.cell:nth-child(3n) { border-color: var(--a); color: var(--a); }
+.cell.sp { background: color-mix(in srgb, var(--a) 12%, #fff); }
+.cell .ic { width: 7mm; height: 7mm; }
+.bgrid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 0; border: 2.4px solid var(--a); border-radius: 3mm; overflow: hidden; min-height: 80mm; }
+.bgrid span { border: 1px solid color-mix(in srgb, var(--a) 40%, transparent); display: grid; place-items: center; text-align: center; padding: 2mm; font-weight: 700; font-size: 12.5px; background: #fff; }
+.bgrid span:nth-child(9) { background: color-mix(in srgb, var(--b) 18%, #fff); color: var(--b); font-size: 15px; }
+.cgrid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 3mm; }
+.cp { border: 2px dashed var(--a); border-radius: 3mm; padding: 2.5mm 3.5mm; display: flex; flex-direction: column; gap: 1mm; background: #fff; position: relative; }
+.cp .ic { position: absolute; right: 3mm; top: 3mm; width: 8mm; height: 8mm; color: var(--b); }
+.cp b { font-family: var(--head); font-size: 15px; color: var(--a); padding-right: 10mm; }
+.cp i { font-size: 10px; font-style: normal; opacity: .7; order: 3; }
+.cp .ln { order: 4; min-height: 6mm; flex: none; }
+.chat { gap: 2.4mm; justify-content: space-around; }
+.bub { max-width: 78%; border-radius: 5mm; padding: 3mm 4.5mm; font-size: 14px; }
+.bub.in { background: color-mix(in srgb, var(--a) 14%, #fff); border-bottom-left-radius: 1mm; align-self: flex-start; font-weight: 600; }
+.bub.out { align-self: flex-end; width: 70%; border: 2px solid var(--a); border-bottom-right-radius: 1mm; display: flex; flex-direction: column; padding-top: 0; }
+.bub.out .ln { min-height: 8mm; }
+.crow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+.cd { display: flex; flex-direction: column; align-items: center; gap: 1mm; font-weight: 700; font-size: 12px; color: var(--b); }
+.cd svg { width: 15mm; height: 32mm; color: var(--a); }
+.cd .ln { width: 100%; flex: none; min-height: 8mm; }
+.ftab { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; border: 2px solid var(--a); border-radius: 3mm; overflow: hidden; }
+.ftab b { background: var(--a); color: #fff; padding: 1.6mm 3mm; font-size: 12px; }
+.ftab span { height: 11mm; border-top: 1px solid color-mix(in srgb, var(--a) 35%, transparent); border-left: 1px solid color-mix(in srgb, var(--a) 20%, transparent); background: #fff; }
+
+/* Nové motivy */
+.t-pirate .frame { border: 2px solid #8b5a2b; border-radius: 3mm 9mm 4mm 10mm; box-shadow: inset 0 0 18mm #c79a5a88; background: radial-gradient(circle at 20% 15%, #f8ecd0, transparent 60%), var(--paper); }
+.t-pirate h1 { color: var(--a); }
+.t-pirate .s-map .dbox { border-color: #8b5a2b; background: #fbf0d6; }
+.t-pirate .s-map .shape { color: #8b3a1a99; }
+.t-passport .frame { border: 1.6mm solid var(--a); border-radius: 5mm; background-image: repeating-radial-gradient(circle at 50% 120%, transparent 0 3mm, #2d3a8c0d 3mm 3.4mm); }
+.t-passport h1 { color: var(--a); letter-spacing: .03em; }
+.t-passport .sub { text-transform: uppercase; letter-spacing: .14em; font-size: 9.5px; }
+.t-passport .field label { text-transform: uppercase; font-size: 9.5px; letter-spacing: .1em; color: var(--b); }
+.t-passport .s-photo .dbox { width: 44mm; align-self: center; flex: 1; }
+.t-news .frame { border: 1px solid #151515; border-radius: 0; box-shadow: inset 0 0 0 2mm var(--paper), inset 0 0 0 2.4mm #151515; }
+.t-news header { border-bottom: 3px double #151515; padding-bottom: 3mm; }
+.t-news .hicon { width: 12mm; height: 12mm; color: #151515; }
+.t-news h1 { color: #151515; font-weight: 900; letter-spacing: -.01em; }
+.t-news .sub { border-top: 1px solid #151515; padding-top: 1.4mm; font-family: 'Lora'; font-style: italic; }
+.t-news h3 { font-family: 'Playfair Display'; font-size: 17px; color: var(--b); text-transform: uppercase; letter-spacing: .03em; }
+.t-news .num { border-radius: 0; background: #151515; }
+.t-phone .frame { border: 3.2mm solid #111827; border-radius: 12mm; padding-top: 10mm; }
+.t-phone .frame::before { content: ''; position: absolute; top: 2.6mm; left: 50%; transform: translateX(-50%); width: 28mm; height: 5mm; border-radius: 3mm; background: #111827; }
+.t-phone header { justify-content: flex-start; text-align: left; border-bottom: 1px solid #e5e7eb; padding-bottom: 3mm; }
+.t-phone .hicon.l { width: 13mm; height: 13mm; padding: 2.4mm; border-radius: 50%; background: var(--a); color: #fff; }
+.t-phone .hicon.r { display: none; }
+.t-phone h1 { color: #111827; font-weight: 800; }
+.t-phone .sub { color: var(--b); }
+.t-phone .num { background: var(--a); border-radius: 2.5mm; }
+.t-minimal .frame { border: 1px solid #2b262233; border-radius: 0; }
+.t-minimal header { justify-content: flex-start; text-align: left; }
+.t-minimal .hicon { width: 10mm; height: 10mm; color: var(--a); }
+.t-minimal .hicon.r { display: none; }
+.t-minimal h1 { color: var(--ink); font-weight: 700; font-style: italic; letter-spacing: -.02em; }
+.t-minimal h3 { font-family: var(--body); font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: var(--a); font-weight: 600; }
+.t-minimal .num { background: transparent; color: var(--a); border: 1.5px solid var(--a); }
+.t-minimal .box { border-radius: 50%; border-width: 1.5px; }
+.t-minimal .dbox { border-style: solid; border-width: 1px; border-radius: 0; }
 </style></head><body><div class="page t-dino" style="--paper:#f4f8e8;--ink:#24401c;--a:#e0742b;--b:#4d8b31;--head:'Grandstander', sans-serif;--body:'Nunito', sans-serif;--ts:32px;--band:#e0742b;--y:#4d8b31">
   <div class="frame">
     <header>
