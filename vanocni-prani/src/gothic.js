@@ -348,7 +348,8 @@ h3{font-family:var(--head),serif;font-size:30px;line-height:1.05;margin-top:2mm;
 
 const FONTS = 'family=Jacquard+24&family=Jacquarda+Bastarda+9&family=Pirata+One&family=Grenze+Gotisch:wght@700;800&family=New+Rocker&family=Cinzel+Decorative:wght@700;900&family=Michroma&family=Syncopate:wght@400;700&family=Megrim&family=Chakra+Petch:wght@500;600;700&family=Tektur:wght@500;700&family=Unbounded:wght@500;700&family=Monoton';
 
-(async () => {
+module.exports = { D, front, back, inside, CSS, FONTS };
+if (require.main === module) (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1123, height: 794 }, deviceScaleFactor: 2 });
   const meta = [];

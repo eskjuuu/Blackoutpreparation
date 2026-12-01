@@ -305,3 +305,23 @@ footer { display: flex; align-items: flex-end; gap: 6mm; }
 .t-minimal .num { background: transparent; color: var(--a); border: 1.5px solid var(--a); }
 .t-minimal .box { border-radius: 50%; border-width: 1.5px; }
 .t-minimal .dbox { border-style: solid; border-width: 1px; border-radius: 0; }
+
+/* ── DELUXE CLASSIC: kovové rámy, girlanda, kovové nadpisy ─────────── */
+.page{background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--paper) 70%,#fff),var(--paper) 75%)}
+.xdeco{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.page .frame{border:none!important;outline:none!important;box-shadow:none!important;border-radius:0!important;background-color:transparent!important;padding-top:26mm!important}
+.page .frame::before{display:none!important}
+.page .hicon{display:none!important}
+.page header{justify-content:center!important;text-align:center!important;margin:0!important;padding:0 0 1mm!important;background:none!important;border:none!important;color:var(--ink)!important}
+.page header .ht{position:relative}
+.page h1{background:var(--metal)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-stroke:.45px var(--md)!important;text-shadow:none!important;filter:drop-shadow(0 .35mm 0 color-mix(in srgb,var(--md) 45%,transparent))!important;padding:.22em .1em .06em;font-style:normal}
+.page .sub{color:var(--ink)!important;opacity:.85}
+.page .num{background:var(--metal)!important;color:#2a1c04!important;border-radius:50%!important;box-shadow:inset 0 0 0 .3mm #ffffff88,0 .3mm .6mm #0003}
+.page .box{border-color:var(--md)!important;box-shadow:inset 0 0 0 .25mm #fff}
+.page .stamp{border-color:var(--md)!important;color:var(--md)!important;background:radial-gradient(circle,#fff8 0 60%,transparent 61%)}
+.page .stamp>span{border-color:var(--md)!important}
+.page .rate{color:var(--md)!important}
+.page h3{text-shadow:0 .2mm 0 #fff}
+.page .dbox{border-color:color-mix(in srgb,var(--md) 70%,transparent)!important;background-color:#fffffff0!important}
+.page .hint{opacity:.6}
+.t-pixel h1,.t-comic h1{letter-spacing:.02em}
