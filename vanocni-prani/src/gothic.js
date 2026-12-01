@@ -34,6 +34,7 @@ function defs(list) {
 }
 function rng(seed) { let s = seed * 7919 + 13; return () => (s = s * 16807 % 2147483647) / 2147483647; }
 const f = (n) => (+n).toFixed(2);
+const starPath = (cx, cy, r) => Array.from({ length: 10 }, (_, k) => { const rr = k % 2 ? r * .42 : r, a = -Math.PI / 2 + k * Math.PI / 5; return (k ? 'L' : 'M') + f(cx + Math.cos(a) * rr) + ',' + f(cy + Math.sin(a) * rr); }).join('') + 'Z';
 
 // ── tvary rámů ──
 function frame(shape, m) {
@@ -283,15 +284,14 @@ function front(d, i, lang) {
     ${[[22, 150], [188, 150]].map(([x, y], k) => mandala(x, y, 9, i * 5 + k, g2, g1, .3)).join('')}
     ${dust(i * 31 + 3, 70, g1)}</g>
     <circle cx="105" cy="${my}" r="15" fill="#000"/><circle cx="105" cy="${my}" r="15" fill="none" stroke="${g1}" stroke-width="1.2"/>
-    <text x="105" y="${my + 5.2}" text-anchor="middle" font-family="Tektur" font-weight="700" font-size="15" fill="${g1}">${no}</text>
-    <text x="105" y="${my - 7.5}" text-anchor="middle" font-family="Michroma" font-size="2.6" letter-spacing=".6" fill="${g2}">Nº</text></svg>`;
-  return shell(d, 'front', `${deco}<div class="ftitle" style="top:${d.top}mm"><h1>${T2[lang].head}</h1></div><div class="fname"><p class="nm">${d.t[L]}</p><p class="ed">${T2[lang].ed} · ${no}/10</p></div><p class="micro">${(T2[lang].ed + ' · ' + d.t[1].toUpperCase() + ' · DESIGN ' + no + '/10 · WISHPOST 2026 · ').repeat(5)}</p>`);
+    <path d="${starPath(105, my, 11)}" fill="${g1}" filter="url(#shine)"/><path d="${starPath(105, my, 5)}" fill="#000" opacity=".35"/></svg>`;
+  return shell(d, 'front', `${deco}<div class="ftitle" style="top:${d.top}mm"><h1>${T2[lang].head}</h1></div><div class="fname"><p class="nm">${d.t[L]}</p><p class="ed">${T2[lang].ed}</p></div><p class="micro">${(T2[lang].ed + ' · ' + d.t[1].toUpperCase() + ' · WISHPOST 2026 · ').repeat(6)}</p>`);
 }
 function back(d, i, lang) {
   const g1 = `url(#m-${d.m1})`, g2 = `url(#m-${d.m2})`, no = String(i + 1).padStart(2, '0'), L = lang === 'cz' ? 0 : 1;
   const deco = `${svgOpen(d)}<g filter="url(#shine)"><path d="${frame('octa', 6)}" fill="none" stroke="${g1}" stroke-width="1.2"/><path d="${frame('octa', 9)}" fill="none" stroke="${g2}" stroke-width=".3"/>
     ${mandala(105, 118, 40, i * 7 + 2, g1, g2, .4)}${rose(105, 118, 22, g2, g1, .45)}${chain(60, 60, 105, 78, 8, 2.6, g1, .5, !!d.candy)}${chain(150, 60, 105, 78, 8, 2.6, g1, .5, !!d.candy)}${dust(i * 11 + 5, 40, g2)}</g></svg>`;
-  return shell(d, 'back', `${deco}<div class="bk"><p class="logo">Wishpost</p><p class="ed">${T2[lang].ed} · DESIGN ${no}/10</p><p class="bt">${d.t[L]}</p><p class="desc">${d.s[L]}</p><p class="pen">${T2[lang].pen}</p><p class="made">${T2[lang].made}</p></div>`);
+  return shell(d, 'back', `${deco}<div class="bk"><p class="logo">Wishpost</p><p class="ed">${T2[lang].ed}</p><p class="bt">${d.t[L]}</p><p class="desc">${d.s[L]}</p><p class="pen">${T2[lang].pen}</p><p class="made">${T2[lang].made}</p></div>`);
 }
 function topOrn(d, g1, g2, k) {
   return `${mandala(105, 21, 11, k, g1, g2, .35)}${chain(14, 13, 93, 21, 7, 2.4, g1, .45, !!d.candy)}${chain(196, 13, 117, 21, 7, 2.4, g1, .45, !!d.candy)}`;
@@ -308,7 +308,7 @@ function inside(d, i, lang, side) {
   else body = `<h3>${d.w[L]}</h3><div class="wl">${[1, 2, 3, 4, 5].map((n) => `<div class="w">${mk(n)}<span class="ln"></span></div>`).join('')}</div>
       <h3>${C.draw}</h3><div class="drawbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs>${defs([d.m1])}</defs><path d="M2,98 V30 C2,12 30,4 50,2 C70,4 98,12 98,30 V98Z" fill="none" stroke="url(#m-${d.m1})" stroke-width="1.4" vector-effect="non-scaling-stroke"/><path d="M5,95 V31 C5,15 31,8 50,6 C69,8 95,15 95,31 V95Z" fill="none" stroke="#ffffff55" stroke-width=".6" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg></div>
       <div class="ft"><div class="sg"><span class="ln"></span><label>${C.sign}</label></div><div class="sg s"><span class="ln"></span><label>${C.date}</label></div></div>
-      <div class="seal"><svg viewBox="-50 -50 100 100"><defs>${defs([d.m1])}</defs><circle r="48" fill="url(#m-${d.m1})"/><circle r="40" fill="none" stroke="${METALS[d.m1][0]}" stroke-width="1.2" stroke-dasharray="3 2"/>${petals(12, 22, 10, 3, METALS[d.m1][0], .9)}<text y="-6" text-anchor="middle" font-size="9" font-family="Tektur" font-weight="700" fill="${METALS[d.m1][0]}" letter-spacing="1">GOTHIC</text><text y="14" text-anchor="middle" font-size="20" font-family="Tektur" font-weight="700" fill="${METALS[d.m1][0]}">${no}/10</text></svg></div>`;
+      <div class="seal"><svg viewBox="-50 -50 100 100"><defs>${defs([d.m1])}</defs><circle r="48" fill="url(#m-${d.m1})"/><circle r="40" fill="none" stroke="${METALS[d.m1][0]}" stroke-width="1.2" stroke-dasharray="3 2"/>${petals(12, 22, 10, 3, METALS[d.m1][0], .9)}<path d="${starPath(0, -4, 13)}" fill="${METALS[d.m1][0]}"/><text y="22" text-anchor="middle" font-size="8.5" font-family="Tektur" font-weight="700" fill="${METALS[d.m1][0]}" letter-spacing="1">DELUXE</text></svg></div>`;
   return shell(d, 'in in' + side, `${deco}<div class="content">${body}</div>`);
 }
 

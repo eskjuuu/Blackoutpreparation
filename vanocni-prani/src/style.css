@@ -325,3 +325,5 @@ footer { display: flex; align-items: flex-end; gap: 6mm; }
 .page .dbox{border-color:color-mix(in srgb,var(--md) 70%,transparent)!important;background-color:#fffffff0!important}
 .page .hint{opacity:.6}
 .t-pixel h1,.t-comic h1{letter-spacing:.02em}
+
+.page .s-photo .dbox{border-color:#fff!important}

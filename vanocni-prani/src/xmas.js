@@ -5,7 +5,7 @@ function rng(seed) { let s = (seed * 9301 + 49297) % 233280 || 7; return () => (
 
 const METAL = {
   gold: ['#7a5410', '#e8c25a', '#a8791f', '#fff0b0', '#8a6414', '#d9a83a'],
-  silver: ['#56606e', '#e9edf2', '#8e97a5', '#ffffff', '#4b5260', '#c3cad4'],
+  silver: ['#2f3744', '#c4ccd6', '#5e6876', '#eef1f5', '#283040', '#9aa4b2'],
   rose: ['#8a4440', '#f0b8a8', '#b8706a', '#ffe2d8', '#97524b', '#dc9686'],
   copper: ['#7a3a16', '#efa06a', '#a85a2a', '#ffd0ad', '#86421a', '#d98250'],
 };
@@ -17,6 +17,7 @@ const THEME_METAL = {
 const cssMetal = (k) => `linear-gradient(115deg,${METAL[k].map((c, i) => `${c} ${Math.round(i / 5 * 100)}%`).join(',')})`;
 
 function mix(a, b, t) {
+  const x6 = (h) => h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h; a = x6(a); b = x6(b);
   const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const A = p(a), B = p(b);
   return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');

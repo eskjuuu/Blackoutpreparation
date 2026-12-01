@@ -17,7 +17,7 @@ module.exports = [
         items: L(['pomáhal(a) doma', 'půjčoval(a) hračky', 'byl(a) hodný(á) na sourozence', 'uklízel(a) pokojíček (skoro vždycky!)', 'říkal(a) prosím a děkuji', 'ochutnal(a) nové jídlo', 'byl(a) statečný(á)', 'rozesmál(a) někoho smutného'],
                  ['helped at home', 'shared my toys', 'was kind to my family', 'tidied my room (mostly!)', 'said please & thank you', 'tried a new food', 'was brave', 'made someone smile']) },
       { t: 'meter', title: L('Můj hodnoměr — vybarvi, jak moc jsi byl(a) hodný(á)', 'My Nice-o-Meter — colour in how nice you were'), low: L('trošku', 'a little'), high: L('úplně nejvíc!', 'super nice!') },
-      { t: 'wishes', n: 4, rate: 'star', title: L('Moje přání', 'My wishes'), rateLabel: L('jak moc?', 'how much?') },
+      { t: 'wishes', n: 3, rate: 'star', title: L('Moje přání', 'My wishes'), rateLabel: L('jak moc?', 'how much?') },
       { t: 'lines', n: 2, title: L('Přání pro někoho jiného', 'One wish for someone else') },
       { t: 'draw', shape: 'photo', title: L('Fotka do spisu — nakresli se', 'Photo for my file — draw yourself') },
     ],
