@@ -13,23 +13,23 @@ const ONLY = process.argv[2];
 
 // ── kovy (SVG gradienty v mm souřadnicích, odrážené pruhy = kovový lesk) ──
 const METALS = {
-  chrome: ['#5b6270', '#f9fafb', '#8d95a3', '#ffffff', '#3f4651', '#dfe3e8'],
-  gold: ['#6e4f10', '#f3d27a', '#a77a22', '#fff3c4', '#7a5a14', '#e9c763'],
-  rose: ['#7d3f3f', '#f6c6b8', '#b8746a', '#ffe9e2', '#8c4c45', '#eab0a2'],
-  copper: ['#5e2c12', '#f0a36b', '#9c4f25', '#ffd8b8', '#6b3416', '#e08b52'],
-  gun: ['#1f2227', '#9aa0a8', '#33373e', '#d6dade', '#16181c', '#7d838c'],
-  holo: ['#ff8fd0', '#9ee7ff', '#c6b3ff', '#fff3a6', '#8affd9', '#ffb3e6'],
-  emerald: ['#053b2d', '#6ee7b7', '#06704f', '#d1fae5', '#044332', '#34d399'],
-  brass: ['#4d370c', '#d9b45a', '#7d5f1f', '#f5e3a3', '#5c4210', '#c39a3c'],
-  cobalt: ['#172f74', '#9cc8ff', '#1d4ed8', '#e6f2ff', '#1e3a8a', '#60a5fa'],
-  magenta: ['#7a0a5a', '#ff7ad9', '#c2188f', '#ffd1f2', '#8f0f6b', '#ff4fc3'],
-  cyan: ['#045a6b', '#7ff3ff', '#0891b2', '#dcfcff', '#0e7490', '#22d3ee'],
+  chrome: ['#8a93a3', '#ffffff', '#c3cad4', '#ffffff', '#6f7886', '#f2f5f9'],
+  gold: ['#9a7218', '#ffe08a', '#d6a531', '#fffbe0', '#a8801e', '#ffd75e'],
+  rose: ['#b0605a', '#ffd6ca', '#e3958a', '#fff3ef', '#bd6c63', '#ffc2b3'],
+  copper: ['#93471e', '#ffb67f', '#d26b33', '#ffe6d1', '#a3521f', '#ff9a5c'],
+  gun: ['#5b6069', '#d9dde3', '#7c828b', '#ffffff', '#4b5058', '#b8bec6'],
+  holo: ['#ff9ad8', '#a8f0ff', '#d4c2ff', '#fff6b3', '#9bffe3', '#ffc2ec'],
+  emerald: ['#0b7a58', '#8cffd0', '#14b37f', '#e5fff4', '#0d8a63', '#4dffb5'],
+  brass: ['#8a6418', '#f5d27a', '#b88c33', '#fff4c7', '#94701f', '#ecc15a'],
+  cobalt: ['#2f5bd6', '#bfe0ff', '#4c84ff', '#f0f8ff', '#3366e6', '#8cc4ff'],
+  magenta: ['#c2188f', '#ff9be3', '#ff3fbf', '#ffe3f7', '#d81b9c', '#ff6fd1'],
+  cyan: ['#0aa4c2', '#a6f8ff', '#22d3ee', '#ecfeff', '#0bb5d4', '#5eeaff'],
 };
 const cssMetal = (k, a = 115) => `linear-gradient(${a}deg,${METALS[k].map((c, i) => `${c} ${Math.round(i / (METALS[k].length - 1) * 100)}%`).join(',')})`;
 function defs(list) {
   return list.map((k) => `<linearGradient id="m-${k}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="46" y2="30" spreadMethod="reflect">${METALS[k].map((c, i) => `<stop offset="${(i / (METALS[k].length - 1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient>`).join('') +
     `<pattern id="candy" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff6f6"/><rect width="2" height="4" fill="#d4142f"/></pattern>
-     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="shine" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".55" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
      <radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#bff6ff"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>`;
 }
 function rng(seed) { let s = seed * 7919 + 13; return () => (s = s * 16807 % 2147483647) / 2147483647; }
@@ -258,88 +258,116 @@ const D = [
     deco: (g1, g2) => spires(84, g1, g2, 11) + `<path d="M84,84 V58 Q105,40 126,58 V84" fill="none" stroke="${g1}" stroke-width="1"/>` + crystals(105, 40, 1.2, g1) + crystals(70, 84, .8, g2) + crystals(140, 84, .8, g2) + hud(105, 60, 30, g2, g1) },
 ];
 
-function overlay(d, g1, g2) {
-  const y = d.top + 23, b = 282;
-  const med = (x, yy, k) => `<circle cx="${x}" cy="${yy}" r="6.4" fill="${d.dark ? '#0b0b10' : '#ffffff'}"/>` + mandala(x, yy, 6, k, g1, g2, .25) + `<circle cx="${x}" cy="${yy}" r="6.4" fill="none" stroke="${g1}" stroke-width=".9"/>`;
-  let o = '';
-  if (d.neon) o += bulbs(16, y - 4, 194, y - 4, 8, ['#ff4fc3', '#22d3ee', '#ffe066']);
-  else o += chain(9, y - 16, 21, y + 1, 4, 2.6, g1, .5, !!d.candy) + chain(201, y - 16, 189, y + 1, 4, 2.6, g1, .5, !!d.candy) + chain(21, y + 1, 189, y + 1, 9, 2.6, g2, .4, !!d.candy);
-  o += med(21, y + 1, 41) + med(189, y + 1, 42) + med(21, b - 3, 43);
-  return o;
-}
-function page(d, i, lang) {
-  const C = COMMON[lang], L = lang === 'cz' ? 0 : 1;
-  const g1 = `url(#m-${d.m1})`, g2 = `url(#m-${d.m2})`;
-  const no = String(i + 1).padStart(2, '0');
-  const lines = (n) => Array.from({ length: n }, () => '<span class="ln"></span>').join('');
-  return `<div class="pg ${d.dark ? 'dark' : 'light'} ${d.neon ? 'neon' : ''}" style="--bg:${d.bg};--bg2:${d.bg2};--ink:${d.ink};--m1:${cssMetal(d.m1)};--m2:${cssMetal(d.m2)};--c1:${METALS[d.m1][1]};--c2:${METALS[d.m2][1]};--cd:${METALS[d.m1][0]};--head:${d.head};--sub:${d.sub};--ts:${d.ts}px">
-  <svg class="deco" viewBox="0 0 210 297" preserveAspectRatio="none"><defs>${defs([d.m1, d.m2, 'chrome', 'holo'])}</defs>
-    <path d="${frame(d.shape, 5)}" fill="none" stroke="${g1}" stroke-width="2.2"/>
-    <path d="${frame(d.shape, 8.2)}" fill="none" stroke="${g2}" stroke-width=".5"/>
-    <path d="${frame(d.shape, 9.6)}" fill="none" stroke="${g1}" stroke-width=".25" stroke-dasharray="1.2 1.2"/>
+// ── skládací přání: A4 na šířku, přeložené na A5 ──
+// strana 1 (venku): zadní obálka | přední obálka   strana 2 (uvnitř): levá | pravá
+// panely se kreslí v souřadnicích A4 na výšku (210×297) a zmenší se na A5 (×0.7071)
+const T2 = {
+  cz: { name: 'Jméno', age: 'Věk', dear: 'Milý Ježíšku,', sign: 'Podpis', date: 'Datum', draw: 'Nakresli své největší přání', head: 'Přání Ježíškovi', ed: 'GOTHIC DELUXE', pen: 'Psáno bílou tužkou na černém papíře', made: 'Vyrobeno s kouzlem · Wishpost 2026', open: 'Otevři mě' },
+  en: { name: 'Name', age: 'Age', dear: 'Dear Santa,', sign: 'Signature', date: 'Date', draw: 'Draw your greatest wish', head: 'Letter to Santa', ed: 'GOTHIC DELUXE', pen: 'Written in white pen on black paper', made: 'Made with magic · Wishpost 2026', open: 'Open me' },
+};
+const shell = (d, cls, inner) => `<div class="pg ${cls}" style="--m1:${cssMetal(d.m1)};--m2:${cssMetal(d.m2)};--c1:${METALS[d.m1][1]};--c2:${METALS[d.m2][1]};--cd:${METALS[d.m1][4]};--head:${d.head};--sub:${d.sub};--ts:${d.ts}px">${inner}</div>`;
+const svgOpen = (d) => `<svg class="deco" viewBox="0 0 210 297" preserveAspectRatio="none"><defs>${defs([d.m1, d.m2, 'chrome', 'holo'])}</defs>`;
+function dust(seed, n, g, box = [8, 8, 202, 289]) { const R = rng(seed); let o = ''; for (let i = 0; i < n; i++) { const x = box[0] + R() * (box[2] - box[0]), y = box[1] + R() * (box[3] - box[1]), r = .25 + R() * .7; o += R() < .25 ? `<path d="M${f(x)},${f(y - r * 3)} L${f(x + r * .6)},${f(y)} L${f(x)},${f(y + r * 3)} L${f(x - r * .6)},${f(y)}Z M${f(x - r * 3)},${f(y)} L${f(x)},${f(y + r * .6)} L${f(x + r * 3)},${f(y)} L${f(x)},${f(y - r * .6)}Z" fill="${g}"/>` : `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${g}"/>`; } return o; }
+
+function front(d, i, lang) {
+  const g1 = `url(#m-${d.m1})`, g2 = `url(#m-${d.m2})`, no = String(i + 1).padStart(2, '0'), L = lang === 'cz' ? 0 : 1;
+  const my = 200;
+  const deco = `${svgOpen(d)}<g filter="url(#shine)">
+    <path d="${frame(d.shape, 4.5)}" fill="none" stroke="${g1}" stroke-width="2.8"/>
+    <path d="${frame(d.shape, 8)}" fill="none" stroke="${g2}" stroke-width=".7"/>
+    <path d="${frame(d.shape, 9.6)}" fill="none" stroke="${g1}" stroke-width=".3" stroke-dasharray="1.2 1.2"/>
+    <path d="${frame(d.shape, 11.4)}" fill="none" stroke="${g2}" stroke-width=".25"/>
     ${d.deco(g1, g2)}
-  </svg>
-  <div class="content" style="padding-top:${d.top}mm">
-    <h1>${d.t[L]}</h1><p class="sub">${d.s[L]}</p>
-    <div class="panel">
-      <div class="fl"><div><label>${C.name}</label><span class="ln"></span></div><div class="s"><label>${C.age}</label><span class="ln"></span></div></div>
+    ${hud(105, my, 52, g2, g1)}${mandala(105, my, 44, i * 13 + 7, g1, g2, .45)}${rose(105, my, 24, g2, g1, .5)}
+    ${chain(16, 250, 60, my + 12, -4, 3, g1, .55, !!d.candy)}${chain(194, 250, 150, my + 12, -4, 3, g1, .55, !!d.candy)}
+    ${[[22, 150], [188, 150]].map(([x, y], k) => mandala(x, y, 9, i * 5 + k, g2, g1, .3)).join('')}
+    ${dust(i * 31 + 3, 70, g1)}</g>
+    <circle cx="105" cy="${my}" r="15" fill="#000"/><circle cx="105" cy="${my}" r="15" fill="none" stroke="${g1}" stroke-width="1.2"/>
+    <text x="105" y="${my + 5.2}" text-anchor="middle" font-family="Tektur" font-weight="700" font-size="15" fill="${g1}">${no}</text>
+    <text x="105" y="${my - 7.5}" text-anchor="middle" font-family="Michroma" font-size="2.6" letter-spacing=".6" fill="${g2}">Nº</text></svg>`;
+  return shell(d, 'front', `${deco}<div class="ftitle" style="top:${d.top}mm"><h1>${T2[lang].head}</h1></div><div class="fname"><p class="nm">${d.t[L]}</p><p class="ed">${T2[lang].ed} · ${no}/10</p></div><p class="micro">${(T2[lang].ed + ' · ' + d.t[1].toUpperCase() + ' · DESIGN ' + no + '/10 · WISHPOST 2026 · ').repeat(5)}</p>`);
+}
+function back(d, i, lang) {
+  const g1 = `url(#m-${d.m1})`, g2 = `url(#m-${d.m2})`, no = String(i + 1).padStart(2, '0'), L = lang === 'cz' ? 0 : 1;
+  const deco = `${svgOpen(d)}<g filter="url(#shine)"><path d="${frame('octa', 6)}" fill="none" stroke="${g1}" stroke-width="1.2"/><path d="${frame('octa', 9)}" fill="none" stroke="${g2}" stroke-width=".3"/>
+    ${mandala(105, 118, 40, i * 7 + 2, g1, g2, .4)}${rose(105, 118, 22, g2, g1, .45)}${chain(60, 60, 105, 78, 8, 2.6, g1, .5, !!d.candy)}${chain(150, 60, 105, 78, 8, 2.6, g1, .5, !!d.candy)}${dust(i * 11 + 5, 40, g2)}</g></svg>`;
+  return shell(d, 'back', `${deco}<div class="bk"><p class="logo">Wishpost</p><p class="ed">${T2[lang].ed} · DESIGN ${no}/10</p><p class="bt">${d.t[L]}</p><p class="desc">${d.s[L]}</p><p class="pen">${T2[lang].pen}</p><p class="made">${T2[lang].made}</p></div>`);
+}
+function topOrn(d, g1, g2, k) {
+  return `${mandala(105, 21, 11, k, g1, g2, .35)}${chain(14, 13, 93, 21, 7, 2.4, g1, .45, !!d.candy)}${chain(196, 13, 117, 21, 7, 2.4, g1, .45, !!d.candy)}`;
+}
+function inside(d, i, lang, side) {
+  const g1 = `url(#m-${d.m1})`, g2 = `url(#m-${d.m2})`, C = T2[lang], L = lang === 'cz' ? 0 : 1, no = String(i + 1).padStart(2, '0');
+  const deco = `${svgOpen(d)}<g filter="url(#shine)"><path d="${frame('octa', 5)}" fill="none" stroke="${g1}" stroke-width="1.6"/><path d="${frame('octa', 8)}" fill="none" stroke="${g2}" stroke-width=".35"/>${topOrn(d, g1, g2, i * 3 + (side === 'L' ? 1 : 2))}
+    ${[[12, 285], [198, 285]].map(([x, y], k) => mandala(x, y, 5.5, i + k, g2, g1, .25)).join('')}${dust(i * 17 + (side === 'L' ? 1 : 9), 16, g2, [12, 40, 198, 60])}</g></svg>`;
+  const mk = (n) => marker(d.mk, `url(#mk-${d.m1})`, n).replace('<svg class="mk" viewBox="0 0 16 16">', `<svg class="mk" viewBox="0 0 16 16"><defs><linearGradient id="mk-${d.m1}" x1="0" y1="0" x2="1" y2="1">${METALS[d.m1].map((c, k) => `<stop offset="${(k / 5).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient><filter id="glow"><feGaussianBlur stdDeviation=".6"/></filter></defs>`);
+  let body;
+  if (side === 'L') body = `<div class="fl"><div><label>${C.name}</label><span class="ln"></span></div><div class="s"><label>${C.age}</label><span class="ln"></span></div></div>
       <h3>${C.dear}</h3><div class="ruled"></div>
-      <h3>${d.w[L]}</h3><div class="wl">${[1, 2, 3, 4, 5].map((n) => `<div class="w">${marker(d.mk, `url(#mk-${d.m1})`, n).replace('<svg class="mk" viewBox="0 0 16 16">', `<svg class="mk" viewBox="0 0 16 16"><defs><linearGradient id="mk-${d.m1}" x1="0" y1="0" x2="1" y2="1">${METALS[d.m1].map((c, k) => `<stop offset="${(k / 5).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`)}<span class="ln"></span></div>`).join('')}</div>
-      <h3>${d.v[L]}</h3><div class="vows">${d.vs[L].map((x) => `<div class="vw"><span class="bx"></span>${x}</div>`).join('')}</div>
+      <h3>${d.v[L]}</h3><div class="vows">${d.vs[L].map((x) => `<div class="vw"><span class="bx"></span>${x}</div>`).join('')}</div>`;
+  else body = `<h3>${d.w[L]}</h3><div class="wl">${[1, 2, 3, 4, 5].map((n) => `<div class="w">${mk(n)}<span class="ln"></span></div>`).join('')}</div>
+      <h3>${C.draw}</h3><div class="drawbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs>${defs([d.m1])}</defs><path d="M2,98 V30 C2,12 30,4 50,2 C70,4 98,12 98,30 V98Z" fill="none" stroke="url(#m-${d.m1})" stroke-width="1.4" vector-effect="non-scaling-stroke"/><path d="M5,95 V31 C5,15 31,8 50,6 C69,8 95,15 95,31 V95Z" fill="none" stroke="#ffffff55" stroke-width=".6" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg></div>
       <div class="ft"><div class="sg"><span class="ln"></span><label>${C.sign}</label></div><div class="sg s"><span class="ln"></span><label>${C.date}</label></div></div>
-    </div>
-  </div>
-  <svg class="deco over" viewBox="0 0 210 297" preserveAspectRatio="none"><defs>${defs([d.m1, d.m2])}</defs>${overlay(d, g1, g2)}</svg>
-  <div class="seal"><svg viewBox="-50 -50 100 100"><defs>${defs([d.m1, d.m2])}</defs><circle r="48" fill="${g1}"/><circle r="40" fill="none" stroke="${METALS[d.m1][0]}" stroke-width="1.2" stroke-dasharray="3 2"/>${petals(12, 22, 10, 3, METALS[d.m1][0], .9)}<text y="-6" text-anchor="middle" font-size="9" font-family="Tektur" font-weight="700" fill="${METALS[d.m1][0]}" letter-spacing="1">GOTHIC</text><text y="14" text-anchor="middle" font-size="20" font-family="Tektur" font-weight="700" fill="${METALS[d.m1][0]}">${no}/10</text></svg></div>
-  <p class="micro">${(C.ed + ' · ' + d.t[1].toUpperCase() + ' · DESIGN ' + no + '/10 · WISHPOST 2026 · ').repeat(5)}</p>
-</div>`;
+      <div class="seal"><svg viewBox="-50 -50 100 100"><defs>${defs([d.m1])}</defs><circle r="48" fill="url(#m-${d.m1})"/><circle r="40" fill="none" stroke="${METALS[d.m1][0]}" stroke-width="1.2" stroke-dasharray="3 2"/>${petals(12, 22, 10, 3, METALS[d.m1][0], .9)}<text y="-6" text-anchor="middle" font-size="9" font-family="Tektur" font-weight="700" fill="${METALS[d.m1][0]}" letter-spacing="1">GOTHIC</text><text y="14" text-anchor="middle" font-size="20" font-family="Tektur" font-weight="700" fill="${METALS[d.m1][0]}">${no}/10</text></svg></div>`;
+  return shell(d, 'in in' + side, `${deco}<div class="content">${body}</div>`);
 }
 
-const CSS = `@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pg{width:210mm;height:297mm;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,var(--bg2),var(--bg) 70%);color:var(--ink);font-family:'Chakra Petch',sans-serif;break-after:page}
-.deco{position:absolute;inset:0;width:100%;height:100%}.over{pointer-events:none;z-index:2}
-.content{position:absolute;inset:0;padding:0 20mm 16mm;display:flex;flex-direction:column;gap:2.4mm}
-h1{font-family:var(--head),serif;font-size:var(--ts);line-height:.98;text-align:center;background:var(--m1);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.01em}
-.light h1{-webkit-text-stroke:.8px var(--cd);filter:drop-shadow(0 .5mm 0 color-mix(in srgb,var(--cd) 70%,transparent))}
-.dark h1{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c2) 45%,transparent))}
-.neon h1{filter:drop-shadow(0 0 3px #ff4fc3) drop-shadow(0 0 9px #ff4fc3aa)}
-.sub{font-family:var(--sub),sans-serif;text-align:center;font-size:9.6px;letter-spacing:.06em;line-height:1.5;opacity:.9;max-width:150mm;align-self:center}
-.panel{flex:1;margin-top:1.5mm;border-radius:3mm;padding:4mm 6mm 3mm;display:flex;flex-direction:column;gap:1.6mm;position:relative}
-.panel{border:1.1mm solid transparent;border-radius:0;--k:7mm;clip-path:polygon(var(--k) 0,calc(100% - var(--k)) 0,100% var(--k),100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,var(--k) 100%,0 calc(100% - var(--k)),0 var(--k));padding:5mm 8mm 4mm}
-.dark .panel{background:linear-gradient(170deg,color-mix(in srgb,var(--c2) 7%,#fff),color-mix(in srgb,var(--c1) 14%,#efedf5)) padding-box,var(--m1) border-box;color:#17131f}
-.light .panel{background:linear-gradient(170deg,#ffffffee,#ffffffc4) padding-box,var(--m1) border-box;color:var(--ink)}
-.panel::before{content:'';position:absolute;inset:1.2mm;border:.25mm dashed color-mix(in srgb,var(--cd) 55%,transparent);clip-path:inherit;pointer-events:none}
-.fl{display:flex;gap:8mm}.fl>div{flex:1;display:flex;align-items:flex-end;gap:2mm}.fl .s{flex:.3}
-label{font-family:var(--sub),sans-serif;font-size:8px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;white-space:nowrap}
-.ln{display:block;flex:1;min-height:8.2mm;border-bottom:.5px solid color-mix(in srgb,currentColor 55%,transparent)}
-h3{font-family:var(--head),serif;font-size:19px;line-height:1.1;margin-top:1mm;background:var(--m1);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.25px var(--cd);align-self:flex-start}
-.wl{display:flex;flex-direction:column}
-.ruled{flex:1;min-height:25mm;background:repeating-linear-gradient(transparent 0 calc(8.2mm - .5px),color-mix(in srgb,currentColor 55%,transparent) calc(8.2mm - .5px) 8.2mm)}
-.w{display:flex;align-items:flex-end;gap:2.4mm}.mk{width:6.4mm;height:6.4mm;flex:none;margin-bottom:.6mm}
-.vows{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 5mm;font-size:11px;font-weight:600}
-.vw{display:flex;gap:2mm;align-items:center}.bx{width:4mm;height:4mm;flex:none;transform:rotate(45deg) scale(.82);border:.5mm solid var(--cd);background:#fff}
-.ft{display:flex;gap:6mm;margin-top:auto;padding-right:30mm}.sg{flex:1;display:flex;flex-direction:column;gap:.8mm}.sg.s{flex:.55}
-.seal{position:absolute;right:13mm;bottom:12mm;width:28mm;height:28mm;filter:drop-shadow(0 1.5mm 2mm #0006);transform:rotate(-10deg)}.seal svg{width:100%;height:100%}
-.micro{position:absolute;left:16mm;right:16mm;bottom:7.6mm;font-family:'Tektur';font-size:4.6px;letter-spacing:.12em;white-space:nowrap;overflow:hidden;opacity:.7}
-.dark .micro{color:var(--c1)}`;
+const CSS = `@page{size:A4 landscape;margin:0}*{box-sizing:border-box;margin:0;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#333}
+.sheet{width:297mm;height:210mm;display:flex;break-after:page;background:#000;position:relative}
+.sheet::after{content:'';position:absolute;left:148.5mm;top:0;bottom:0;border-left:.2mm dashed #ffffff22}
+.slot{width:148.5mm;height:210mm;overflow:hidden;position:relative}
+.slot>.pg{transform:scale(.70711);transform-origin:0 0}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;background:#000;color:#f6f4ff;font-family:'Chakra Petch',sans-serif}
+.deco{position:absolute;inset:0;width:100%;height:100%}
+h1{font-family:var(--head),serif;font-size:calc(var(--ts) * 1.18);line-height:.98;text-align:center;background:var(--m1);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--c1) 70%,transparent)) drop-shadow(0 0 12px color-mix(in srgb,var(--c2) 45%,transparent))}
+.ftitle{position:absolute;left:14mm;right:14mm;display:flex;flex-direction:column;align-items:center;padding:4mm 0;background:radial-gradient(closest-side,#000 55%,#0000)}
+.ftitle h1{font-size:calc(var(--ts) * 1.55)}
+h1,.nm,.bk .bt,.bk .logo{padding:.28em .1em .12em}
+.fname{position:absolute;left:18mm;right:18mm;top:256mm;display:flex;flex-direction:column;align-items:center;gap:2.4mm;text-align:center;background:radial-gradient(closest-side,#000 60%,#0000)}
+.nm{font-family:var(--head),serif;font-size:27px;line-height:1;background:var(--m2);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--c2) 70%,transparent))}
+.bk .desc{font-size:12px;line-height:1.5;color:#eeeaff;max-width:130mm}
+.sub{font-family:var(--sub),sans-serif;text-align:center;font-size:11px;letter-spacing:.06em;line-height:1.5;max-width:150mm;color:#eeeaff}
+.ed{font-family:'Michroma';font-size:8px;letter-spacing:.3em;color:var(--c1);text-shadow:0 0 6px var(--c2)}
+.micro{position:absolute;left:16mm;right:16mm;bottom:6.5mm;font-family:'Tektur';font-size:4.6px;letter-spacing:.12em;white-space:nowrap;overflow:hidden;color:var(--c1);opacity:.8}
+.bk{position:absolute;left:20mm;right:20mm;top:166mm;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3mm}
+.bk .logo{font-family:'Jacquard 24';font-size:46px;background:var(--m1);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c1) 60%,transparent))}
+.bk .bt{font-family:var(--head);font-size:24px;background:var(--m2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bk .pen,.bk .made{font-size:11px;color:#d9d5ea;letter-spacing:.04em}.bk .made{font-family:'Michroma';font-size:7px;letter-spacing:.25em;color:var(--c1);margin-top:6mm}
+.content{position:absolute;inset:0;padding:40mm 20mm 20mm;display:flex;flex-direction:column;gap:3mm}
+label{font-family:'Michroma';font-size:10px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--c1)}
+.fl{display:flex;gap:8mm}.fl>div{flex:1;display:flex;align-items:flex-end;gap:3mm}.fl .s{flex:.35}
+.ln{display:block;flex:1;min-height:11mm;border-bottom:.45mm solid #ffffff7a}
+h3{font-family:var(--head),serif;font-size:30px;line-height:1.05;margin-top:2mm;color:var(--c1);text-shadow:0 0 2px #fff,0 0 8px var(--c2),0 0 16px color-mix(in srgb,var(--c2) 60%,transparent);align-self:flex-start}
+.ruled{flex:1;min-height:40mm;background:repeating-linear-gradient(transparent 0 calc(11mm - .45mm),#ffffff7a calc(11mm - .45mm) 11mm)}
+.vows{display:grid;grid-template-columns:1fr 1fr;gap:3mm 6mm;font-size:15px;font-weight:600;color:#f3f0ff}
+.vw{display:flex;gap:3mm;align-items:center}.bx{width:5.4mm;height:5.4mm;flex:none;transform:rotate(45deg) scale(.8);border:.6mm solid var(--c1);box-shadow:0 0 6px var(--c2)}
+.wl{display:flex;flex-direction:column}.w{display:flex;align-items:flex-end;gap:3mm}.mk{width:9mm;height:9mm;flex:none;margin-bottom:.8mm;filter:drop-shadow(0 0 3px var(--c2))}
+.drawbox{flex:1;position:relative;min-height:50mm;margin:1mm 4mm 0}.drawbox svg{position:absolute;inset:0;width:100%;height:100%}
+.ft{display:flex;gap:6mm;padding-right:38mm}.sg{flex:1;display:flex;flex-direction:column;gap:1mm}.sg.s{flex:.55}
+.seal{position:absolute;right:16mm;bottom:15mm;width:34mm;height:34mm;filter:drop-shadow(0 0 4mm color-mix(in srgb,var(--c2) 55%,transparent));transform:rotate(-10deg)}.seal svg{width:100%;height:100%}`;
 
 const FONTS = 'family=Jacquard+24&family=Jacquarda+Bastarda+9&family=Pirata+One&family=Grenze+Gotisch:wght@700;800&family=New+Rocker&family=Cinzel+Decorative:wght@700;900&family=Michroma&family=Syncopate:wght@400;700&family=Megrim&family=Chakra+Petch:wght@500;600;700&family=Tektur:wght@500;700&family=Unbounded:wght@500;700&family=Monoton';
 
 (async () => {
   const b = await chromium.launch();
-  const pg = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
+  const pg = await b.newPage({ viewport: { width: 1123, height: 794 }, deviceScaleFactor: 2 });
   const meta = [];
   for (const [i, d] of D.entries()) {
-    meta.push({ no: i + 1, id: d.id, dark: d.dark, m1: d.m1, m2: d.m2, c1: METALS[d.m1][1], c2: METALS[d.m2][1], t: { cz: d.t[0], en: d.t[1] }, s: { cz: d.s[0], en: d.s[1] } });
+    meta.push({ no: i + 1, id: d.id, m1: d.m1, m2: d.m2, c1: METALS[d.m1][1], c2: METALS[d.m2][1], t: { cz: d.t[0], en: d.t[1] }, s: { cz: d.s[0], en: d.s[1] } });
     if (ONLY && d.id !== ONLY && String(i + 1) !== ONLY) continue;
     for (const lang of ['cz', 'en']) {
-      await pg.setContent(`<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&display=block"><style>${CSS}</style></head><body>${page(d, i, lang)}</body></html>`, { waitUntil: 'networkidle' });
+      const html = `<div class="sheet"><div class="slot" id="s-back">${back(d, i, lang)}</div><div class="slot" id="s-front">${front(d, i, lang)}</div></div>
+        <div class="sheet"><div class="slot" id="s-inL">${inside(d, i, lang, 'L')}</div><div class="slot" id="s-inR">${inside(d, i, lang, 'R')}</div></div>`;
+      await pg.setContent(`<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS}&display=block"><style>${CSS}</style></head><body>${html}</body></html>`, { waitUntil: 'networkidle' });
       await pg.evaluate(() => document.fonts.ready);
-      const name = `Gothic-Deluxe-${String(i + 1).padStart(2, '0')}-${d.id}-${lang}`;
-      const over = await pg.evaluate(() => { const p = document.querySelector('.panel'); return p.scrollHeight - p.clientHeight; });
-      if (over > 2) console.log('PŘETÉKÁ', name, over);
-      await pg.pdf({ path: path.join(OUT, name + '.pdf'), format: 'A4', printBackground: true });
-      await pg.screenshot({ path: path.join(PREV, `gothic-${String(i + 1).padStart(2, '0')}-${lang}.png`) });
+      const no = String(i + 1).padStart(2, '0');
+      const over = await pg.evaluate(() => [...document.querySelectorAll('.content')].map((c) => c.scrollHeight - c.clientHeight));
+      if (over.some((o) => o > 2)) console.log('PŘETÉKÁ', d.id, lang, over);
+      await pg.pdf({ path: path.join(OUT, `Gothic-Deluxe-${no}-${d.id}-${lang}.pdf`), width: '297mm', height: '210mm', printBackground: true });
+      for (const k of ['front', 'back', 'inL', 'inR']) await (await pg.$('#s-' + k)).screenshot({ path: path.join(PREV, `gothic-${no}-${k}-${lang}.png`) });
+      const sh = await pg.$$('.sheet');
+      await sh[0].screenshot({ path: path.join(PREV, `gothic-${no}-venku-${lang}.png`) });
+      await sh[1].screenshot({ path: path.join(PREV, `gothic-${no}-uvnitr-${lang}.png`) });
     }
   }
   fs.writeFileSync(path.join(OUT, 'gothic.json'), JSON.stringify(meta, null, 1));

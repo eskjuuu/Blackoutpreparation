@@ -2,11 +2,10 @@
  {
   "no": 1,
   "id": "chramovy-reaktor",
-  "dark": true,
   "m1": "chrome",
   "m2": "cyan",
-  "c1": "#f9fafb",
-  "c2": "#7ff3ff",
+  "c1": "#ffffff",
+  "c2": "#a6f8ff",
   "t": {
    "cz": "Chrámový reaktor přání",
    "en": "The Cathedral Reactor of Wishes"
@@ -19,11 +18,10 @@
  {
   "no": 2,
   "id": "retezy-z-cukrovych-hulek",
-  "dark": false,
   "m1": "rose",
   "m2": "chrome",
-  "c1": "#f6c6b8",
-  "c2": "#f9fafb",
+  "c1": "#ffd6ca",
+  "c2": "#ffffff",
   "t": {
    "cz": "Řetězy z cukrových hůlek",
    "en": "Candy-Cane Chains"
@@ -36,11 +34,10 @@
  {
   "no": 3,
   "id": "snezna-katedrala",
-  "dark": false,
   "m1": "chrome",
   "m2": "holo",
-  "c1": "#f9fafb",
-  "c2": "#9ee7ff",
+  "c1": "#ffffff",
+  "c2": "#a8f0ff",
   "t": {
    "cz": "Sněhová katedrála",
    "en": "The Snowflake Cathedral"
@@ -53,11 +50,10 @@
  {
   "no": 4,
   "id": "kyber-serafin",
-  "dark": true,
   "m1": "gold",
   "m2": "chrome",
-  "c1": "#f3d27a",
-  "c2": "#f9fafb",
+  "c1": "#ffe08a",
+  "c2": "#ffffff",
   "t": {
    "cz": "Kybernetický serafín",
    "en": "The Cyber Seraph"
@@ -70,11 +66,10 @@
  {
   "no": 5,
   "id": "pernikova-pevnost",
-  "dark": true,
   "m1": "copper",
   "m2": "gold",
-  "c1": "#f0a36b",
-  "c2": "#f3d27a",
+  "c1": "#ffb67f",
+  "c2": "#ffe08a",
   "t": {
    "cz": "Gotická perníková pevnost",
    "en": "The Gothic Gingerbread Fortress"
@@ -87,11 +82,10 @@
  {
   "no": 6,
   "id": "mandala-devitti-sobu",
-  "dark": true,
   "m1": "emerald",
   "m2": "gold",
-  "c1": "#6ee7b7",
-  "c2": "#f3d27a",
+  "c1": "#8cffd0",
+  "c2": "#ffe08a",
   "t": {
    "cz": "Mandala devíti sobů",
    "en": "The Mandala of Nine Reindeer"
@@ -104,11 +98,10 @@
  {
   "no": 7,
   "id": "holograficky-relikviar",
-  "dark": false,
   "m1": "holo",
   "m2": "chrome",
-  "c1": "#9ee7ff",
-  "c2": "#f9fafb",
+  "c1": "#a8f0ff",
+  "c2": "#ffffff",
   "t": {
    "cz": "Holografický relikviář",
    "en": "The Holographic Reliquary"
@@ -121,11 +114,10 @@
  {
   "no": 8,
   "id": "hodinovy-stroj-hvezdy",
-  "dark": true,
   "m1": "brass",
   "m2": "gun",
-  "c1": "#d9b45a",
-  "c2": "#9aa0a8",
+  "c1": "#f5d27a",
+  "c2": "#d9dde3",
   "t": {
    "cz": "Hodinový stroj Betlémské hvězdy",
    "en": "The Clockwork Star of Bethlehem"
@@ -138,11 +130,10 @@
  {
   "no": 9,
   "id": "neonovy-choral",
-  "dark": true,
   "m1": "magenta",
   "m2": "cyan",
-  "c1": "#ff7ad9",
-  "c2": "#7ff3ff",
+  "c1": "#ff9be3",
+  "c2": "#a6f8ff",
   "t": {
    "cz": "Neonový chorál",
    "en": "The Neon Choir"
@@ -155,11 +146,10 @@
  {
   "no": 10,
   "id": "protokol-ledovy-trun",
-  "dark": false,
   "m1": "cobalt",
   "m2": "chrome",
-  "c1": "#9cc8ff",
-  "c2": "#f9fafb",
+  "c1": "#bfe0ff",
+  "c2": "#ffffff",
   "t": {
    "cz": "Protokol: Ledový trůn",
    "en": "Protocol: The Ice Throne"

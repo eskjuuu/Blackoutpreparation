@@ -87,6 +87,8 @@ Generování: `node src/deluxe.js` (100 unikátních PDF, 3 strany: CZ, EN, cert
 
 ## Gothic Deluxe (10 návrhů)
 
-`gothic/Gothic-Deluxe-XX-<návrh>-<cz|en>.pdf`: gotika × futurismus, kovové barvy, řetězy, mandaly, rozety.
+`gothic/Gothic-Deluxe-XX-<návrh>-<cz|en>.pdf`: skládací přání A5 na černém pozadí (gotika × futurismus, zářivé kovy).
+Každé PDF = list A4 na šířku, 2 strany: venku zadní | přední obálka, uvnitř levá | pravá stránka.
+Tisk oboustranně (převracet přes kratší hranu), pak přeložit napůl. Psát bílou nebo metalickou gelovou tužkou.
 Generátor: `node src/gothic.js`. Prodává se přes Deluxe produkt (299 Kč); zvolený návrh je v poznámce objednávky
 („Gothic Deluxe návrh: 03 Sněhová katedrála“).

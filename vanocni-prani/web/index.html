@@ -91,7 +91,7 @@ nav .btn{height:40px;padding:0 16px;font-size:13px}
 .burst p{max-width:32em;margin:18px auto 0;font-size:18px;color:#ddd}
 .bar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:22px;height:2px;background:#ffffff1a;z-index:6}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--neon));box-shadow:0 0 12px var(--cyan)}
-@media(max-width:760px){.intro{grid-template-columns:1fr;gap:10px}.spot{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:78px;align-items:start}.info{height:230px}.info h2{font-size:clamp(38px,11vw,54px)}.info p{display:none}.showcase{height:56vh}.hero3d{width:min(56vw,290px)}.fly{width:104px;margin:-74px 0 0 -52px}.hang{width:12px}.hang:nth-child(2),.hang:nth-child(3){display:none}}
+@media(max-width:760px){.intro{grid-template-columns:1fr;gap:10px}.spot{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:78px;align-items:start}.info{height:230px}.info h2{font-size:clamp(38px,11vw,54px)}.info p{display:none}.showcase{height:56vh}.hero3d{width:min(56vw,290px)}.hero3d.gcard{width:min(42vw,180px)}.fly{width:104px;margin:-74px 0 0 -52px}.hang{width:12px}.hang:nth-child(2),.hang:nth-child(3){display:none}}
 
 .cover,.cover>*,.flap,.pocket,.back,.fp,.fp::before,.fp::after,.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .cover{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transform:rotateY(calc(var(--p) * -172deg));z-index:2}
@@ -164,6 +164,14 @@ nav .btn{height:40px;padding:0 16px;font-size:13px}
 .iview{position:relative;height:min(78vh,720px);perspective:1500px;touch-action:none;cursor:grab;z-index:2}
 .iobj{position:absolute;left:50%;top:50%;width:min(36vw,440px);aspect-ratio:210/297;transform-style:preserve-3d;--p:0;transition:--p 1s cubic-bezier(.6,.1,.2,1) .25s}
 .insp.open .iobj{--p:1}
+.cover.gc .f,.cover.gc .bk{position:absolute;inset:0;width:100%;height:100%;padding:0;background:#000;box-shadow:none;border-radius:4px;object-fit:cover}
+.cover.gc .f::before{display:none}
+.cover.gc .bk{transform:rotateY(180deg)}
+.gcard{translate:calc(var(--p) * 50%) 0}
+.iobj.gcard{width:min(27vw,350px)}
+.hero3d.gcard{width:min(22vw,300px)}
+.iobj .back.gb{padding:0;object-fit:cover;width:100%;height:100%}
+.gcard .face,.gcard .pg,.gcard .cover.gc .f{box-shadow:0 0 0 1px #ffffff55,0 0 70px color-mix(in srgb,var(--a) 45%,transparent),0 40px 90px #000}
 .iobj .face{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;box-shadow:0 0 0 2px #ffffff66,0 0 80px #3ff3ff44,0 50px 100px #000;background:#fff}
 .iobj .back{position:absolute;inset:0;border-radius:6px;transform:rotateY(180deg);background:#0b0b12;display:grid;place-items:center;box-shadow:0 0 0 2px #ffffff66,0 50px 100px #000;overflow:hidden}
 .iobj .back svg.m{position:absolute;inset:8%;width:84%;height:84%;animation:spin 30s linear infinite}
@@ -173,7 +181,7 @@ nav .btn{height:40px;padding:0 16px;font-size:13px}
 .ix2 button{width:46px;height:46px;border-radius:4px;border:1px solid #ffffff33;background:#12121b;font-size:20px;cursor:pointer;color:var(--ink)}
 .ix2 button:hover{background:var(--chrome);color:#0b0b10}
 .ihint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font:400 10px Michroma;letter-spacing:.14em;color:var(--mute);white-space:nowrap;text-transform:uppercase}
-@media(max-width:820px){.insp{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding-top:70px;overflow:auto}.insp .meta{order:2}.iview{height:54vh;order:1}.iobj{width:min(60vw,300px)}.insp h2{font-size:42px}.insp ul{display:none}}
+@media(max-width:820px){.iobj.gcard{width:min(37vw,170px)}.insp{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding-top:70px;overflow:auto}.insp .meta{order:2}.iview{height:54vh;order:1}.iobj{width:min(60vw,300px)}.insp h2{font-size:42px}.insp ul{display:none}}
 
 .bag{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);z-index:50;width:min(780px,calc(100% - 32px));background:#0d0d15f2;border:1px solid #ffffff2a;color:#fff;border-radius:6px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 0 0 1px #000,0 0 40px #3ff3ff33,0 20px 50px #000c;transition:transform .45s cubic-bezier(.2,1.4,.3,1)}
 .bag.show{transform:translate(-50%,0)}
@@ -321,7 +329,7 @@ footer p{margin:0;color:#ffffff88;font-size:14px}
 </section>
 
 <section class="band goth" id="gothic"><div class="wrap">
-  <div class="gh"><h2 class="metal split" data-i="gth">Gothic Deluxe</h2><div><p data-i="gtp">Ten couture letters where cathedral meets cyberspace: chains made of candy canes, a reactor rose window, a cyber seraph, a clockwork Star of Bethlehem. Dark and light, all in metal, all full of Christmas joy.</p><div class="buyrow" style="margin-top:14px"><span class="price goldt">299 Kč</span><span class="lbl" data-i="gtl">10 designs · CZ + EN · numbered</span></div></div></div>
+  <div class="gh"><h2 class="metal split" data-i="gth">Gothic Deluxe</h2><div><p data-i="gtp">Ten couture folded cards where cathedral meets cyberspace: chains made of candy canes, a reactor rose window, a cyber seraph, a clockwork Star of Bethlehem. Black paper, glowing metals and two inside pages to write on in white pen.</p><div class="buyrow" style="margin-top:14px"><span class="price goldt">299 Kč</span><span class="lbl" data-i="gtl">10 designs · folded A5 · CZ + EN</span></div></div></div>
   <div class="rack" id="rack"></div>
 </div></section>
 
@@ -367,7 +375,7 @@ footer p{margin:0;color:#ffffff88;font-size:14px}
     <details><summary data-i="q1">Is anything posted to me?</summary><p data-i="a1">No. It is a digital product: you receive PDF files by e-mail and print them at home or at a print shop.</p></details>
     <details><summary data-i="q2">When do I get my letters?</summary><p data-i="a2">Within 24 hours of your order, usually much sooner. The letters you chose are saved with your order.</p></details>
     <details><summary data-i="q3">Santa or Ježíšek?</summary><p data-i="a3">Both. Every letter comes in English (to Santa) and Czech (to Ježíšek).</p></details>
-    <details><summary data-i="q4">Will the dark Gothic letters print well?</summary><p data-i="a4">Yes. The writing panel is always light, so any pen works. For the full metal effect print on thicker glossy paper.</p></details>
+    <details><summary data-i="q4">What do I write the black Gothic cards with?</summary><p data-i="a4">A white or metallic gel pen. Each one is a folded A5 card: a cover outside, two pages inside for writing and drawing.</p></details>
   </div>
 </div></section>
 
@@ -395,7 +403,7 @@ const VAR = { one: '56134908805459', ten: '56134908870995', thirty: '56134908903
 const PR = { one: 49, ten: 299, thirty: 699, lux: 299 };
 
 const TX = {
-  cz: { nav1:'Kolekce', nav5:'Gotika', nav4:'Zlato', nav3:'Ceník', navbuy:'Vybrat přání', h1:'Dopisy ukované pro Vánoce.', lead:'80 přání Ježíškovi k vytištění a každé je jiný svět: přísně tajná složka agenta, zlatá jízdenka, chromový chrámový reaktor. Česky i anglicky v každém PDF.', cta1:'Vybrat přání', cta2:'Gothic Deluxe', burst:'Čisté kouzlo.', burstp:'V každém přání je seznam přání, dobré skutky, místo na kreslení a úřední razítko Nebeské pošty.', ringh:'Roztoč reaktor.', ringp:'Táhni pro otáčení, přibliž gestem nebo tlačítky + a −. Klepni na přání a vezmi ho do ruky ve 3D. Zlatě orámovaná jsou Gothic Deluxe.', rhint:'táhni · přibliž · klepni', gth:'Gothic Deluxe', gtp:'Deset couture přání, kde se katedrála potkává s kyberprostorem: řetězy z cukrových hůlek, reaktorová rozeta, kybernetický serafín, hodinový stroj Betlémské hvězdy. Tmavé i světlé, celé v kovu a plné vánoční radosti.', gtl:'10 návrhů · CZ + EN · číslované', dey:'Limitovaná edice · 100 kusů', dp:'Zlatě zdobené přání, kde žádné dva kusy nejsou stejné. Každý kus má vlastní číslo od Nº 001 do Nº 100 a zlatý gilošovaný ornament, který vznikl jen jednou a už se nikdy nebude opakovat, jako rytina na bankovce.', dl1:'Zlaté přání česky i anglicky', dl2:'Certifikát pravosti se stejným číslem', dl3:'Své číslo dostaneš e-mailem do 24 hodin', dbuy:'Rezervovat své číslo', dcount:'Jen 100 kusů', colh:'Každé přání se rozkládá', colp:'Scrolluj a sleduj, jak se otevírají. Tlačítkem „Přidat“ si přání vybereš.', howh:'Hotovo dřív, než vychladne kakao.', s1h:'Vyber', s1p:'Roztoč prstenec a přidej si přání, která se ti líbí. Deset nebo třicet najednou vyjde mnohem levněji.', s2h:'Zaplať', s2p:'Bezpečná pokladna. Vybraná přání se k objednávce zapíšou automaticky.', s3h:'Vytiskni a piš', s3p:'PDF ti přijdou e-mailem do 24 hodin, česky i anglicky. Vytiskni, vyplň a nech u stromečku.', prh:'Jednoduchý ceník', p1h:'Jedno přání', p1a:'Libovolný motiv z prstence', p1b:'Česká i anglická verze', pick:'Vybrat', p2h:'10 přání', p2per:'30 Kč za přání', p2a:'Vyber si libovolných deset', p2b:'Ideální pro sourozence', best:'Nejvýhodnější', p3h:'30 přání', p3per:'23 Kč za přání', p3a:'Vyber si libovolných třicet', p3b:'Pro celou rodinu nebo třídu', p4per:'Gothic nebo číslované Zlato', p4a:'10 gotických couture návrhů', p4b:'nebo 100 číslovaných zlatých kusů', p4btn:'Zobrazit Deluxe', faqh:'Časté dotazy', q1:'Pošlete mi něco poštou?', a1:'Ne. Jde o digitální produkt: PDF dostanete e-mailem a vytisknete doma nebo v copy centru.', q2:'Kdy přání dostanu?', a2:'Do 24 hodin od objednávky, obvykle mnohem dřív. Vybraná přání se uloží k vaší objednávce.', q3:'Ježíšek, nebo Santa?', a3:'Obojí. Každé přání je česky (pro Ježíška) i anglicky (pro Santu).', q4:'Vytisknou se tmavá gotická přání dobře?', a4:'Ano. Panel na psaní je vždy světlý, takže stačí obyčejné pero. Pro plný kovový efekt tiskněte na silnější lesklý papír.', foot:'Digitální produkt · PDF e-mailem · Nic se neposílá poštou · © 2026 Wishpost', d1:'PDF A4 k vytištění', d2:'Česká i anglická verze', d3:'Přání, dobré skutky, kreslení a razítko', ihint:'Táhni a otoč si přání', clr:'Vymazat', checkout:'K pokladně', add:'Přidat', added:'Vybráno ✓', addL:'Přidat do výběru', addedL:'Ve výběru ✓', open:'Otevři mě', prev:'Náhled 3D', res:'Rezervovat Deluxe', gcat:'Gothic Deluxe' },
+  cz: { nav1:'Kolekce', nav5:'Gotika', nav4:'Zlato', nav3:'Ceník', navbuy:'Vybrat přání', h1:'Dopisy ukované pro Vánoce.', lead:'80 přání Ježíškovi k vytištění a každé je jiný svět: přísně tajná složka agenta, zlatá jízdenka, chromový chrámový reaktor. Česky i anglicky v každém PDF.', cta1:'Vybrat přání', cta2:'Gothic Deluxe', burst:'Čisté kouzlo.', burstp:'V každém přání je seznam přání, dobré skutky, místo na kreslení a úřední razítko Nebeské pošty.', ringh:'Roztoč reaktor.', ringp:'Táhni pro otáčení, přibliž gestem nebo tlačítky + a −. Klepni na přání a vezmi ho do ruky ve 3D. Zlatě orámovaná jsou Gothic Deluxe.', rhint:'táhni · přibliž · klepni', gth:'Gothic Deluxe', gtp:'Deset couture skládacích přání, kde se katedrála potkává s kyberprostorem: řetězy z cukrových hůlek, reaktorová rozeta, kybernetický serafín, hodinový stroj Betlémské hvězdy. Černý papír, zářivé kovy a dvě vnitřní stránky na psaní bílou tužkou.', gtl:'10 návrhů · skládací A5 · CZ + EN', dey:'Limitovaná edice · 100 kusů', dp:'Zlatě zdobené přání, kde žádné dva kusy nejsou stejné. Každý kus má vlastní číslo od Nº 001 do Nº 100 a zlatý gilošovaný ornament, který vznikl jen jednou a už se nikdy nebude opakovat, jako rytina na bankovce.', dl1:'Zlaté přání česky i anglicky', dl2:'Certifikát pravosti se stejným číslem', dl3:'Své číslo dostaneš e-mailem do 24 hodin', dbuy:'Rezervovat své číslo', dcount:'Jen 100 kusů', colh:'Každé přání se rozkládá', colp:'Scrolluj a sleduj, jak se otevírají. Tlačítkem „Přidat“ si přání vybereš.', howh:'Hotovo dřív, než vychladne kakao.', s1h:'Vyber', s1p:'Roztoč prstenec a přidej si přání, která se ti líbí. Deset nebo třicet najednou vyjde mnohem levněji.', s2h:'Zaplať', s2p:'Bezpečná pokladna. Vybraná přání se k objednávce zapíšou automaticky.', s3h:'Vytiskni a piš', s3p:'PDF ti přijdou e-mailem do 24 hodin, česky i anglicky. Vytiskni, vyplň a nech u stromečku.', prh:'Jednoduchý ceník', p1h:'Jedno přání', p1a:'Libovolný motiv z prstence', p1b:'Česká i anglická verze', pick:'Vybrat', p2h:'10 přání', p2per:'30 Kč za přání', p2a:'Vyber si libovolných deset', p2b:'Ideální pro sourozence', best:'Nejvýhodnější', p3h:'30 přání', p3per:'23 Kč za přání', p3a:'Vyber si libovolných třicet', p3b:'Pro celou rodinu nebo třídu', p4per:'Gothic nebo číslované Zlato', p4a:'10 gotických couture návrhů', p4b:'nebo 100 číslovaných zlatých kusů', p4btn:'Zobrazit Deluxe', faqh:'Časté dotazy', q1:'Pošlete mi něco poštou?', a1:'Ne. Jde o digitální produkt: PDF dostanete e-mailem a vytisknete doma nebo v copy centru.', q2:'Kdy přání dostanu?', a2:'Do 24 hodin od objednávky, obvykle mnohem dřív. Vybraná přání se uloží k vaší objednávce.', q3:'Ježíšek, nebo Santa?', a3:'Obojí. Každé přání je česky (pro Ježíška) i anglicky (pro Santu).', q4:'Čím se píše do černých Gothic přání?', a4:'Bílou nebo metalickou gelovou tužkou. Přání je skládací karta A5: venku obálka, uvnitř dvě stránky na psaní a kreslení.', foot:'Digitální produkt · PDF e-mailem · Nic se neposílá poštou · © 2026 Wishpost', d1:'PDF A4 k vytištění', d2:'Česká i anglická verze', d3:'Přání, dobré skutky, kreslení a razítko', ihint:'Táhni a otoč si přání', clr:'Vymazat', checkout:'K pokladně', add:'Přidat', added:'Vybráno ✓', addL:'Přidat do výběru', addedL:'Ve výběru ✓', open:'Otevři mě', prev:'Náhled 3D', res:'Rezervovat Deluxe', gcat:'Gothic Deluxe' },
   en: {}
 };
 document.querySelectorAll('[data-i]').forEach(e => { if (!(e.dataset.i in TX.en)) TX.en[e.dataset.i] = e.innerHTML; });
@@ -413,13 +421,15 @@ let lang = /^(cs|sk)/i.test(navigator.language || '') ? 'cz' : 'en', L = [], G =
 try { const s = localStorage.getItem('wp-lang'); if (s) lang = s; } catch (e) {}
 let SEL = [];
 try { SEL = JSON.parse(localStorage.getItem('wp-sel') || '[]').filter(x => !String(x).startsWith('g')); } catch (e) {}
-const img = d => d.g ? `img/gothic-${String(d.n).padStart(2, '0')}-${lang}.jpg` : `img/${d.id}-${lang}.jpg`;
+const gimg = (d, k) => `img/gothic-${String(d.n).padStart(2, '0')}-${k}-${lang}.jpg`;
+const img = d => d.g ? gimg(d, 'front') : `img/${d.id}-${lang}.jpg`;
 const th = d => img(d).replace('img/', 'img/t/');
 const LITE = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
 const kc = n => lang === 'cz' ? `${n.toLocaleString('cs-CZ')} Kč` : `CZK ${n}`;
 const vars = d => `--a:${d.a};--paper:${d.paper}`;
 const cover = d => `<div class="cover"><div class="f"><span class="cv-t">${esc(d.t[lang])}</span><span class="cv-o">${esc(TX[lang].open)}</span><span class="seal">${STAR}</span></div><div class="bk"></div></div>`;
 const byId = id => ALL.find(d => d.id === id);
+const gcard = d => `<img class="face" src="${gimg(d, 'inR')}" alt="" draggable="false"><div class="cover gc"><img class="f" src="${gimg(d, 'front')}" alt="${esc(d.t[lang])}" draggable="false"><img class="bk" src="${gimg(d, 'inL')}" alt="" draggable="false"></div>`;
 const resLink = d => `${SHOP}/cart/${VAR.deluxe}:1?note=${encodeURIComponent('Gothic Deluxe návrh: ' + String(d.n).padStart(2, '0') + ' ' + d.t.cz)}`;
 
 function plan(n) {
@@ -495,7 +505,7 @@ function buildHero() {
   });
   const fe = FEAT.map(n => typeof n === 'string' ? byId(n) : L.find(d => d.n === n)).filter(Boolean);
   $('#info').innerHTML = fe.map((d, i) => `<article><span class="ix">${d.g ? 'GOTHIC DELUXE · ' : ''}${String(i + 1).padStart(2, '0')} / ${String(fe.length).padStart(2, '0')}</span><h2 class="${d.g ? 'goldt' : 'metal'}">${esc(d.t[lang])}</h2><p>${esc(d.s[lang])}</p><div class="buyrow"><span class="price">${kc(d.g ? PR.lux : PR.one)}</span>${d.g ? `<a class="btn gold" href="${resLink(d)}" target="_blank" rel="noopener">${esc(TX[lang].res)}</a>` : `<button class="btn pickL" data-sel="${d.id}" data-tog="${d.id}">${esc(TX[lang].addL)}</button>`}<button class="btn ghost" data-open="${d.id}">${esc(TX[lang].prev)}</button></div></article>`).join('');
-  $('#show').innerHTML = fe.map(d => `<div class="hero3d" style="${vars(d)}"><img class="pg" src="${img(d)}" alt="${esc(d.t[lang])}">${cover(d)}</div>`).join('');
+  $('#show').innerHTML = fe.map(d => d.g ? `<div class="hero3d gcard" style="${vars(d)}">${gcard(d).replace('class="face"', 'class="pg"')}</div>` : `<div class="hero3d" style="${vars(d)}"><img class="pg" src="${img(d)}" alt="${esc(d.t[lang])}">${cover(d)}</div>`).join('');
 }
 const wrapZ = z => ((z % 4600) + 4600) % 4600 - 4200;
 let tNow = 0;
@@ -628,8 +638,8 @@ function openInsp(id) {
   $('#ip').textContent = kc(d.g ? PR.lux : PR.one);
   $('#iadd').hidden = !!d.g; $('#ires').hidden = !d.g;
   if (d.g) { $('#ires').href = resLink(d); $('#ires').textContent = TX[lang].res; }
-  const o = $('#iobj'); o.setAttribute('style', vars(d));
-  o.innerHTML = `<img class="face" src="${img(d)}" alt="${esc(d.t[lang])}" draggable="false">${cover(d)}<div class="back"><svg class="m" viewBox="-100 -100 200 200"><use href="${d.g ? '#mand' : '#rose'}"/></svg><span class="seal">${STAR}</span><b>WISHPOST · ${d.g ? 'GOTHIC ' : 'Nº '}${String(d.n).padStart(2, '0')}</b></div>`;
+  const o = $('#iobj'); o.setAttribute('style', vars(d)); o.classList.toggle('gcard', !!d.g);
+  o.innerHTML = d.g ? `${gcard(d)}<img class="back gb" src="${gimg(d, 'back')}" alt="" draggable="false">` : `<img class="face" src="${img(d)}" alt="${esc(d.t[lang])}" draggable="false">${cover(d)}<div class="back"><svg class="m" viewBox="-100 -100 200 200"><use href="${d.g ? '#mand' : '#rose'}"/></svg><span class="seal">${STAR}</span><b>WISHPOST · Nº ${String(d.n).padStart(2, '0')}</b></div>`;
   o.style.transition = 'none'; o.style.setProperty('--p', '0'); void o.offsetWidth; o.style.transition = ''; o.style.removeProperty('--p');
   ins.classList.add('open');
   I.ry = -200; I.rx = 18; I.vry = 0;
