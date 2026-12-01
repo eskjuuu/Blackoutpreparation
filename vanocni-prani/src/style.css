@@ -327,3 +327,17 @@ footer { display: flex; align-items: flex-end; gap: 6mm; }
 .t-pixel h1,.t-comic h1{letter-spacing:.02em}
 
 .page .s-photo .dbox{border-color:#fff!important}
+
+/* ── ČERNÁ VERZE: černé pozadí, světlý panel na psaní ─────────── */
+.page .panel{flex:1;display:flex;flex-direction:column;gap:3.2mm;min-height:0}
+.page.dk{background:radial-gradient(ellipse 90% 60% at 50% 30%,#2b5aa0 0%,#163a73 38%,#0b1f45 70%,#060f26 100%)!important}
+.page.dk .frame{padding-bottom:7mm!important;gap:2.6mm}
+.page.dk .panel{position:relative;z-index:4;border:1mm solid transparent;border-radius:4mm;padding:3.2mm 4.5mm 3mm;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--paper) 55%,#fff),var(--paper)) padding-box,var(--metal) border-box;
+  box-shadow:0 0 0 .35mm #0a1a3a,0 0 10mm #9fd4ff55,0 0 3mm color-mix(in srgb,var(--ml) 45%,transparent)}
+.page.dk .panel::before{content:'';position:absolute;inset:1.1mm;border:.25mm dashed color-mix(in srgb,var(--md) 55%,transparent);border-radius:3mm;pointer-events:none}
+.page.dk h1{-webkit-text-stroke:0!important;filter:drop-shadow(0 0 2.5mm color-mix(in srgb,var(--ml) 55%,transparent))!important}
+.page.dk .sub{color:#eef4ff!important;opacity:.95;text-shadow:0 0 2mm #000a}
+.page.dk .hint{color:#d9d2c4;opacity:.75;position:relative;z-index:4}
+.page.dk .stamp{background:radial-gradient(circle,#fffc 0 62%,transparent 63%)}
+.page.dk h1::first-line{color:transparent!important}

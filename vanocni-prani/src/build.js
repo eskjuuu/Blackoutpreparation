@@ -5,6 +5,8 @@ const path = require('path');
 const { chromium } = require('playwright');
 const ICONS = require('./icons');
 const XM = require('./xmas');
+const DARKMODE = process.env.LIGHT !== '1';
+XM.setDark(DARKMODE);
 const DATA = [...require('./data'), ...require('./data2')];
 const ONLY = process.env.ONLY; // např. ONLY=21 pro rychlý test
 
@@ -135,8 +137,8 @@ function page(d, lang) {
   const th = { ...T[d.theme], ...(d.pal || {}) };
   const f = d.footer;
   const X = XM.decorate(d.theme, th.a, th.b, d.icons, parseInt(d.id, 10) * 17 + 5);
-  const M = XM.METAL[X.metal];
-  return `<div class="page t-${d.theme}" style="--paper:${th.paper};--ink:${th.ink};--a:${th.a};--b:${th.b};--head:${th.head};--body:${th.body};--ts:${th.ts}px;--band:${th.band || th.a};--y:${th.y || th.b};--metal:${XM.cssMetal(X.metal)};--md:${M[0]};--ml:${M[1]}">
+  const M = (DARKMODE ? XM.METAL_BRIGHT : XM.METAL)[X.metal];
+  return `<div class="page t-${d.theme}${DARKMODE ? ' dk' : ''}" style="--paper:${th.paper};--ink:${th.ink};--a:${th.a};--b:${th.b};--head:${th.head};--body:${th.body};--ts:${th.ts}px;--band:${th.band || th.a};--y:${th.y || th.b};--metal:${XM.cssMetal(X.metal)};--md:${M[0]};--ml:${M[1]}">
   <svg class="xdeco" viewBox="0 0 210 297" preserveAspectRatio="none">${X.svg}</svg>
   <div class="frame">
     <header>
@@ -144,13 +146,13 @@ function page(d, lang) {
       <div class="ht"><h1>${esc(d.title[lang])}</h1><p class="sub">${esc(d.sub[lang])}</p></div>
       ${icon(d.icons[1], 'hicon r')}
     </header>
-    <main>${d.sections.map((s) => section(s, lang, th)).join('')}</main>
+    <div class="panel"><main>${d.sections.map((s) => section(s, lang, th)).join('')}</main>
     <footer>
       <div class="sig"><span class="ln"></span><label>${esc(f.sign[lang])}</label></div>
       ${f.date ? `<div class="sig short"><span class="ln"></span><label>${esc(f.date[lang])}</label></div>` : ''}
       ${f.finger ? `<div class="finger"><span></span><label>${esc(f.finger[lang])}</label></div>` : ''}
       <div class="stamp"><span>${icon(d.icons[0])}<b>${esc(f.stamp[lang])}</b><i>${lang === 'cz' ? 'Vánoce 2026' : 'Christmas 2026'}</i></span></div>
-    </footer>
+    </footer></div>
     <p class="hint">${FOOT[lang]}</p>
   </div>
 </div>`;
