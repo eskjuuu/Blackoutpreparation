@@ -36,6 +36,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 .btn.on{background:linear-gradient(90deg,#3ff3ff,#a7f3d0);color:#04121a}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+@media(max-width:820px),(pointer:coarse){#fx{display:none}}
 
 nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:20px;padding:calc(12px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 12px max(5vw,16px,env(safe-area-inset-left,0px));background:linear-gradient(#07070bf0,#07070bb0);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
 nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--neon),transparent);background-size:200% 100%;animation:shim 4s linear infinite;opacity:.8}
@@ -281,6 +282,18 @@ footer p{margin:0;color:#ffffff88;font-size:14px}
 .split .ch{display:inline-block;transition:transform .9s cubic-bezier(.2,1.4,.3,1),filter .9s,opacity .9s;transition-delay:calc(var(--k) * 28ms)}
 .split:not(.in) .ch{transform:translate3d(calc(var(--dx) * 1px),calc(var(--dy) * 1px),0) rotate(calc(var(--dr) * 1deg)) scale(.6);filter:blur(6px);opacity:.25}
 @media(max-width:820px),(pointer:coarse){.fly,.rt img,.rt.goth img,.rt:hover img,.relic img,.obj .pg,.hero3d .pg{box-shadow:0 0 0 1px #ffffff40}.ringsec::after,.halo{display:none}}
+@media(max-width:820px),(pointer:coarse){
+.metal,.goldt,nav::after,.logo svg,.rosebg .r1,.rosebg .r2,.rosebg .core,.halo svg,.insp .bgrose svg,.iobj .back svg.m,.ringsec::after,.relic,.hang{animation:none!important}
+.rosebg .r2,.insp .bgrose,.halo,.chains{display:none!important}
+nav{backdrop-filter:none;background:#07070bf2}
+.split .ch{transition:none!important;transform:none!important;filter:none!important;opacity:1!important}
+.hero{height:420vh}
+.cover .f::before{display:none}
+.btn::after{display:none}
+.relic img{box-shadow:0 0 0 2px var(--c,#e9c763)}
+.dcard img{box-shadow:none}
+.glitch::before,.glitch::after{display:none}
+}
 @media(prefers-reduced-motion:reduce){.hero{height:auto}.stage{position:relative;height:auto;min-height:100svh}.obj,.card *{--p:1!important}.split .ch{transform:none!important;filter:none!important;opacity:1!important}#fx{display:none}*{animation:none!important}}
 </style>
 
@@ -498,7 +511,7 @@ function buildChains() {
 }
 function buildHero() {
   const w = $('#world'); w.innerHTML = ''; FLY.length = 0; seed = 7;
-  [...G, ...L.filter((_, i) => i % 3 === 0)].slice(0, LITE ? 14 : 34).forEach(d => {
+  [...G, ...L.filter((_, i) => i % 3 === 0)].slice(0, LITE ? 10 : 34).forEach(d => {
     const el = document.createElement('div'); el.className = 'fly'; el.style.backgroundImage = `url(${th(d)})`;
     const side = rnd() < .5 ? -1 : 1;
     FLY.push({ el, x: side * (120 + rnd() * 760), y: (rnd() - .5) * 760, z: -rnd() * 4400, rx: (rnd() - .5) * 40, ry: (rnd() - .5) * 70, rz: (rnd() - .5) * 30, sp: (rnd() - .5) * 2 });
@@ -522,7 +535,8 @@ function heroFrame() {
   for (const f of FLY) {
     const z = wrapZ(f.z + cam), o = clamp((z + 4200) / 1200) * clamp((420 - z) / 260) * dim;
     f.el.style.opacity = o.toFixed(3);
-    f.el.style.transform = `translate3d(${f.x * spread}px,${f.y * spread + Math.sin(tNow / 900 + f.rz) * 14}px,${z}px) rotateX(${f.rx}deg) rotateY(${f.ry + z * .01 + tNow / 60 * f.sp}deg) rotateZ(${f.rz}deg)`;
+    const tt = LITE ? 0 : tNow;
+    f.el.style.transform = `translate3d(${f.x * spread}px,${f.y * spread + Math.sin(tt / 900 + f.rz) * 14}px,${z}px) rotateX(${f.rx}deg) rotateY(${f.ry + z * .01 + tt / 60 * f.sp}deg) rotateZ(${f.rz}deg)`;
   }
   $('.rosebg').style.transform = `translate(-50%,-50%) scale(${1 + P * 1.6}) rotate(${P * 120}deg)`;
   $('.rosebg').style.opacity = (.55 * (1 - clamp((P - .85) / .15) * .6)).toFixed(3);
@@ -722,14 +736,14 @@ document.addEventListener('click', e => {
 });
 $('#l-en').onclick = () => setLang('en'); $('#l-cz').onclick = () => setLang('cz');
 let tick = false;
-addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; gridFrame(); }); } }, { passive: true });
-let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { buildRing(); gridFrame(); }, 150); });
+addEventListener('scroll', () => { window.__scrolled = true; if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; gridFrame(); }); } }, { passive: true });
+let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { buildRing(); gridFrame(); window.__scrolled = true; }, 150); });
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loop = t => {
   tNow = t || 0;
-  heroFrame(); deluxeFrame(); if (!LITE) rackFrame();
+  if (!LITE || window.__scrolled) { heroFrame(); deluxeFrame(); window.__scrolled = false; } if (!LITE) rackFrame();
   const r = $('#ring').getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) ringFrame();
-  inspFrame(); if (!RM) fxFrame();
+  inspFrame(); if (!RM && !LITE) fxFrame();
   requestAnimationFrame(loop);
 };
 
@@ -741,7 +755,7 @@ Promise.all([fetch('letters.json').then(r => r.json()), fetch('gothic.json').the
   const step = Math.floor(L.length / G.length);
   L.forEach((d, i) => { ALL.push(d); const gi = Math.floor(i / step); if (i % step === step - 1 && G[gi]) ALL.push(G[gi]); });
   G.forEach(g => { if (!ALL.includes(g)) ALL.push(g); });
-  initRing(); setLang(lang); R.zT = R.zoom = R.R * .7; requestAnimationFrame(loop);
+  initRing(); setLang(lang); R.zT = R.zoom = R.R * .7; window.__scrolled = true; requestAnimationFrame(loop);
 }).catch(() => { $('#grid').textContent = 'The collection could not be loaded. Please refresh the page.'; });
 }
 </script>
