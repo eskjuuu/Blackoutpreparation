@@ -296,6 +296,77 @@ footer .logo{color:#f3d27a}
 @media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.steps{grid-template-columns:1fr}.faq{grid-template-columns:1fr}}
 @media(max-width:560px){.plans{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.cmeta h3{font-size:17px}.cmeta p{display:none}.row{flex-wrap:wrap}.inside{grid-template-columns:1fr 1fr}.inside div{padding:16px}.gran{flex-direction:column;align-items:flex-start}}
+
+/* ── ZIMNÍ VÁNOČNÍ STYL ───────────────────────────── */
+:root{--night:#0b1f45;--night2:#163a73;--ice:#eef5ff;--ice2:#dceafc}
+body{background:var(--night)}
+nav{background:#0b1f45ee!important;border-bottom:0!important;color:#fff}
+nav .links a{color:#d8e6ff!important}nav .links a:hover{color:#ffd75e!important}
+.logo{color:#fff!important}
+.lang{background:#ffffff14!important;box-shadow:inset 0 0 0 1.5px #ffffff33!important}
+.lang button{color:#c9dbff!important}.lang button[aria-pressed=true]{background:#ffd75e!important;color:#2a1d04!important}
+.lights{position:absolute;left:0;right:0;height:34px;pointer-events:none;z-index:6;overflow:visible}
+.lights svg{position:absolute;inset:0;width:100%;height:100%}
+.lights b{position:absolute;width:9px;height:13px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 3px var(--c),0 0 22px 6px color-mix(in srgb,var(--c) 45%,transparent);animation:tw 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.lights b::before{content:'';position:absolute;left:2px;top:-4px;width:5px;height:5px;border-radius:1px;background:#2f4a3a}
+@keyframes tw{50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
+nav .lights{top:100%;height:22px}
+.stage{background:radial-gradient(60% 45% at 72% 18%,#fff6d6 0,#ffe9a860 6%,transparent 18%),radial-gradient(90% 70% at 50% 20%,#2d64b3 0%,#163a73 45%,#0b1f45 80%)!important}
+.stage::before{content:'';position:absolute;inset:0;background:radial-gradient(1.2px 1.2px at 8% 12%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 22% 28%,#fff 50%,transparent),radial-gradient(1px 1px at 35% 8%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 48% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 61% 6%,#fff 50%,transparent),radial-gradient(1.6px 1.6px at 83% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 92% 10%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 15% 40%,#fff 50%,transparent),radial-gradient(1px 1px at 55% 38%,#fff 50%,transparent),radial-gradient(1.3px 1.3px at 74% 45%,#fff 50%,transparent);opacity:.9;pointer-events:none}
+.stage::after{height:30%!important;background:none!important}
+.hills{position:absolute;left:0;right:0;bottom:-1px;height:min(26vh,240px);z-index:2;pointer-events:none}
+.hills svg{width:100%;height:100%;display:block}
+.rosebg{opacity:.28!important}
+.intro::before{background:radial-gradient(120% 90% at 30% 70%,#0b1f45dd 40%,#0b1f4500 75%)!important}
+.intro h1{color:#fff!important;text-shadow:0 3px 18px #0008}
+.intro h1 em{color:#ffd75e!important}
+.intro p{color:#e4eeff!important}
+.trust{color:#a7f3c6!important}
+.btn.ghost{background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 2px #ffffffcc,0 6px 0 #0006}
+.btn.ghost:hover{background:#fff;color:var(--night)}
+.ix{color:#ffd75e!important}
+.info h2{color:#fff!important;text-shadow:0 3px 18px #0008}
+.info p{color:#e4eeff!important}
+.burst h2{color:#ffd75e!important;text-shadow:0 0 30px #ffd75e88}
+.burst p{color:#e4eeff!important}
+.fly{box-shadow:0 0 0 1px #ffffff40,0 0 26px #9fd4ff55,0 22px 40px #0006!important}
+.hero3d .pg{box-shadow:0 0 0 2px #ffffff66,0 0 60px #9fd4ff55,0 30px 70px #0008!important}
+.hang i{background:linear-gradient(#e9c763,#fff3c4)!important}
+#who{background:linear-gradient(var(--ice),#fff 60%,var(--ice))}
+#who .sech h2{color:var(--night)}
+.who article{box-shadow:0 1px 0 var(--ice2),0 18px 40px #0b1f451a!important}
+.who .ic,.inside div{background:#fff}
+.inside div{box-shadow:0 1px 0 var(--ice2),0 10px 24px #0b1f4512!important}
+.ringsec{background:radial-gradient(80% 70% at 50% 62%,#2d64b3,#163a73 55%,#0b1f45)!important}
+.ringsec::before{background:linear-gradient(#0b1f45 35%,#0b1f4500)!important}
+.ringhead h2{color:#fff}.ringhead p{color:#d8e6ff!important}
+.rt img{box-shadow:0 0 0 1px #ffffff40,0 0 22px #9fd4ff44,0 14px 26px #0007!important}
+.chip{background:#ffffff14!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px #ffffff40!important}
+.chip[aria-pressed=true]{background:#ffd75e!important;color:#2a1d04!important}
+.ctrls{background:#ffffff1a!important;box-shadow:0 0 0 1px #ffffff33,0 10px 30px #0006!important;backdrop-filter:none}
+.ctrls button{background:#ffffff22!important;color:#fff!important}.ctrls button:hover{background:#ffd75e!important;color:#2a1d04!important}
+.ctrls .hint{color:#d8e6ff!important}
+.goth{background:radial-gradient(70% 70% at 50% 20%,#1c3f7a,#081833 75%)!important}
+#collection{background:linear-gradient(var(--ice),#fff 40%,var(--ice))}
+#collection .sech h2{color:var(--night)}
+.how{background:linear-gradient(160deg,#1d5b3f,#123d2a)!important}
+#pricing{background:var(--ice)}
+#pricing .sech h2{color:var(--night)}
+footer{background:var(--night)!important}
+.snowedge{position:absolute;left:0;right:0;height:40px;pointer-events:none;z-index:3}
+.snowedge svg{width:100%;height:100%;display:block}
+.snowedge.top{top:-39px}
+.insp{background:radial-gradient(80% 80% at 62% 50%,#2d64b3,#0b1f45 80%)!important;color:#fff}
+.insp .tag{background:#ffffff14!important;border-color:#ffffff33!important;color:#ffd75e!important}
+.insp .price{color:#ffd75e!important}.ihint{color:#d8e6ff!important}
+.ix2 button{background:#ffffff1f!important;color:#fff!important;box-shadow:0 0 0 1px #ffffff40!important}
+#pricing .btn.ghost,#who .btn.ghost,#collection .btn.ghost{background:#fff;color:var(--night);box-shadow:inset 0 0 0 2px var(--night),0 6px 0 #c7d6ee}
+#pricing .btn.ghost:hover{background:var(--night);color:#fff}
+.info .price{color:#ffd75e!important}
+section[style*="cream2"]{background:#fff!important}
+#who,.how,.goth{padding-top:calc(clamp(56px,8vw,110px) + 22px)}
+@media(max-width:760px){.hills{height:18vh}.lights b{width:7px;height:10px}}
+
 @media(prefers-reduced-motion:reduce){.hero{height:auto}.stage{position:relative;height:auto;min-height:100svh}.obj,.card *{--p:1!important}#fx{display:none}*{animation:none!important}}
 </style>
 
@@ -315,7 +386,7 @@ footer .logo{color:#f3d27a}
   <div class="links"><a href="#ring" data-i="nav1">Letters</a><a href="#gothic" data-i="nav5">Luxury edition</a><a href="#how" data-i="nav2">How it works</a><a href="#pricing" data-i="nav3">Prices</a></div>
   <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-cz" aria-pressed="false">CZ</button></div>
   <a class="btn" href="#ring" data-i="navbuy">Choose a letter</a>
-</nav>
+<div class="lights" data-l></div></nav>
 
 <section class="hero" id="top">
   <div class="stage">
@@ -330,11 +401,12 @@ footer .logo{color:#f3d27a}
     </div>
     <div class="spot" id="spot"><div class="info" id="info"></div><div class="showcase" id="show"></div></div>
     <div class="burst" id="burst"><div><h2 data-i="burst">Pure Christmas magic.</h2><p data-i="burstp">Every letter has a wish list, good deeds, a space for drawing and an official North Pole stamp.</p></div></div>
+    <div class="hills"><svg viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M0,150 C180,90 320,120 470,140 C640,165 760,80 930,95 C1100,110 1250,160 1440,120 V240 H0Z" fill="#cfe3ff"/><path d="M0,185 C220,140 380,170 560,182 C760,196 900,140 1080,150 C1250,160 1340,190 1440,175 V240 H0Z" fill="#eef5ff"/><path d="M0,215 C300,195 600,225 900,210 C1150,198 1300,220 1440,212 V240 H0Z" fill="#fff"/></svg></div>
     <div class="bar"><i id="bar"></i></div>
   </div>
 </section>
 
-<section class="band" id="who"><div class="wrap">
+<section class="band" id="who"><div class="lights" data-l style="top:0"></div><div class="wrap">
   <div class="sech"><div><span class="kick" data-i="whok">For the whole family</span><h2 data-i="whoh">Made for children, loved by parents and grandparents</h2></div></div>
   <div class="who">
     <article><div class="ic">👩‍👧</div><h3 data-i="w1h">For mums and dads</h3><p data-i="w1p">A calm, creative afternoon without screens. You print, the children write and draw, and you get a moment for a hot drink. A lovely keepsake for years to come.</p><div class="peek" id="peek1"></div></article>
@@ -349,7 +421,7 @@ footer .logo{color:#f3d27a}
   </div>
 </div></section>
 
-<section class="ringsec" id="ring">
+<section class="ringsec" id="ring"><div class="lights" data-l style="top:0"></div>
   <div class="ringhead">
     <div><h2 data-i="ringh">Choose your letter</h2><p data-i="ringp">Swipe sideways to turn the wheel, tap any letter to see it up close.</p></div>
     <div class="chips" id="chips"></div>
@@ -358,7 +430,7 @@ footer .logo{color:#f3d27a}
   <div class="ctrls"><button id="rl" aria-label="Turn left">‹</button><button id="zo" aria-label="Zoom out">−</button><span class="hint" data-i="rhint">swipe · tap to open</span><button id="zi" aria-label="Zoom in">+</button><button id="rr" aria-label="Turn right">›</button></div>
 </section>
 
-<section class="band goth" id="gothic"><div class="wrap">
+<section class="band goth" id="gothic"><div class="lights" data-l style="top:0"></div><div class="wrap">
   <div class="gh"><div><span class="kick" data-i="gtk">Luxury edition · printed and posted</span><h2 data-i="gth">A gift that will take their breath away</h2></div><div><p data-i="gtp">A folded card printed on heavy black paper with shining gold and silver ornaments. We post it to you with a white gel pen and an envelope. Each design exists only once.</p><div class="perks"><span data-i="gp1">heavy black card</span><span data-i="gp2">white pen included</span><span data-i="gp3">one of a kind</span></div><div class="buyrow"><span class="price goldt">299 Kč</span><span style="color:#cfc6e0;font-weight:700" data-i="gtl">+ postage</span></div></div></div>
   <div class="rack" id="rack"></div>
 </div></section>
@@ -380,7 +452,7 @@ footer .logo{color:#f3d27a}
   <div class="dstage" id="dstage"><div class="dcard" id="dcard"><img class="f" id="dfront" alt="Gold letter"><img class="b" id="dback" alt="Certificate"></div></div>
 </div></section>
 
-<section class="band how" id="how"><div class="wrap">
+<section class="band how" id="how"><div class="lights" data-l style="top:0"></div><div class="wrap">
   <span class="kick" data-i="howk">How it works</span>
   <h2 data-i="howh">Ready before the cocoa cools</h2>
   <div class="steps">
@@ -522,7 +594,7 @@ const FX = { c: $('#fx'), p: [], mx: -1, my: -1 };
 FX.x = FX.c.getContext('2d');
 function fxSize() { const d = LITE ? 1 : Math.min(2, devicePixelRatio || 1); FX.c.width = innerWidth * d; FX.c.height = innerHeight * d; FX.x.setTransform(d, 0, 0, d, 0, 0); }
 fxSize(); addEventListener('resize', fxSize);
-for (let i = 0; i < (LITE ? 30 : 70); i++) FX.p.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.8, vy: .3 + Math.random() * .9, vx: 0, ph: Math.random() * 6, snow: 1, life: 1 });
+for (let i = 0; i < (LITE ? 45 : 110); i++) FX.p.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.8, vy: .3 + Math.random() * .9, vx: 0, ph: Math.random() * 6, snow: 1, life: 1 });
 function spark(x, y, n = 1, pow = 2) { if (FX.p.length > (LITE ? 140 : 600)) return; if (LITE) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = Math.random() * pow; FX.p.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - .5, r: .6 + Math.random() * 1.6, life: 1, snow: 0, hue: Math.random() < .6 ? 44 : 350 }); } }
 function burstAt() { spark(FX.mx > 0 ? FX.mx : innerWidth / 2, FX.my > 0 ? FX.my : innerHeight - 80, 40, 6); }
 addEventListener('pointermove', e => { FX.mx = e.clientX; FX.my = e.clientY; if (e.pointerType === 'mouse' && Math.random() < .15) spark(e.clientX, e.clientY, 1, 1); }, { passive: true });
@@ -530,7 +602,7 @@ function fxFrame() {
   const x = FX.x, W = innerWidth, H = innerHeight; x.clearRect(0, 0, W, H);
   for (let i = FX.p.length - 1; i >= 0; i--) {
     const q = FX.p[i];
-    if (q.snow) { q.ph += .02; q.x += Math.sin(q.ph) * .4; q.y += q.vy; if (q.y > H + 5) { q.y = -5; q.x = Math.random() * W; } x.fillStyle = `rgba(190,205,230,${.35 + q.r * .2})`; }
+    if (q.snow) { q.ph += .02; q.x += Math.sin(q.ph) * .4; q.y += q.vy; if (q.y > H + 5) { q.y = -5; q.x = Math.random() * W; } x.fillStyle = `rgba(255,255,255,${.5 + q.r * .2})`; }
     else { q.x += q.vx; q.y += q.vy; q.vy += .04; q.vx *= .98; q.life -= .018; if (q.life <= 0) { FX.p.splice(i, 1); continue; } x.fillStyle = `hsla(${q.hue},90%,55%,${q.life})`; }
     x.beginPath(); x.arc(q.x, q.y, q.r, 0, 7); x.fill();
   }
@@ -756,6 +828,15 @@ function splitHeads() { return;
   });
 }
 
+function buildLights() {
+  const cols = ['#ff3b5c', '#ffd23f', '#3bd16f', '#3fb7ff', '#ff8a3d', '#c77dff'];
+  document.querySelectorAll('[data-l]').forEach((el, k) => {
+    const n = Math.max(10, Math.round(innerWidth / (LITE ? 34 : 46)));
+    let pts = [], bulbs = '';
+    for (let i = 0; i <= n; i++) { const x = i / n * 100, y = 6 + Math.sin(i * 1.3 + k) * 4 + (i % 2) * 5; pts.push(`${x},${y}`); if (i > 0 && i < n) bulbs += `<b style="left:${x}%;top:${y + 3}px;--c:${cols[(i + k) % cols.length]};--d:${((i * 0.37 + k) % 1.6).toFixed(2)}s"></b>`; }
+    el.innerHTML = `<svg viewBox="0 0 100 34" preserveAspectRatio="none"><polyline points="${pts.join(' ')}" fill="none" stroke="#2f4a3a" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>${bulbs}`;
+  });
+}
 function buildPeek() {
   const pk = (el, ids) => { const e = $(el); if (e) e.innerHTML = ids.map((n, i) => { const d = typeof n === 'string' ? byId(n) : L.find(x => x.n === n); return d ? `<img src="${th(d)}" alt="" loading="lazy" style="--r:${[-4, 2, 5][i]}deg">` : ''; }).join(''); };
   pk('#peek1', [19, 13, 67]); pk('#peek2', [4, 6, 7]); pk('#peek3', [20, 'g3', 47]);
@@ -792,7 +873,7 @@ const loop = t => {
   requestAnimationFrame(loop);
 };
 
-buildChains();
+buildChains(); buildLights(); addEventListener('resize', () => { clearTimeout(window.__bl); window.__bl = setTimeout(buildLights, 200); });
 Promise.all([fetch('letters.json').then(r => r.json()), fetch('gothic.json').then(r => r.json())]).then(([data, gd]) => {
   L = data;
   G = gd.map(g => ({ id: 'g' + g.no, n: g.no, g: true, dark: g.dark, cat: 'gothic', a: g.c2, paper: '#efecf5', c2: g.c2, t: g.t, s: g.s }));
