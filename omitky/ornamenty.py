@@ -96,37 +96,38 @@ def mesh_blob(c, cx, cy, rx, ry, step, seed):
                 s = step * 0.28
                 poly(c, [(x - s, y - s), (x + s, y - s), (x + s, y + s), (x - s, y + s)])
 
-OUT = '/home/user/Blackoutpreparation/omitky/'
-which = sys.argv[1:] or ['a', 'b', 'c']
+if __name__ == '__main__':
+    OUT = '/home/user/Blackoutpreparation/omitky/'
+    which = sys.argv[1:] or ['a', 'b', 'c']
 
-if 'a' in which:
-    # natural grey like the original, big lace mandala off the top-right, medium lower-left, mesh patches
-    bg = canvas()
-    mesh_blob(bg, 700, 900, 520, 380, 15, 1)
-    mesh_blob(bg, 1300, 1850, 420, 300, 15, 2)
-    m = canvas()
-    lace_mandala(m, 1350, 420, 760, 0)
-    lace_mandala(m, 330, 1500, 520, 1)
-    lace_mandala(m, 1180, 1700, 300, 0)
-    render(OUT + '06_ornament_sedobezova.jpg', (168, 160, 146), [(bg, 0.55), (m, 1.5)],
-           relief_tint=(206, 198, 182), tint_amt=0.55, seed=61)
-if 'b' in which:
-    # graphite + champagne relief over vertical comb stripes, like inspiration photo 2
-    st = canvas(); stripes(st, 0, 0, PW, PH, 10, 9)
-    m = canvas()
-    lace_mandala(m, 560, 1650, 820, 1)
-    lace_mandala(m, 1650, 300, 560, 0)
-    branch(m, [(1000, 1150), (1350, 800), (1900, 700)], 12, leaves=12, scale=1.1)
-    branch(m, [(250, 700), (500, 450), (950, 380)], 13, leaves=9, scale=0.9)
-    render(OUT + '07_ornament_grafit_sampan.jpg', (104, 101, 98), [(st, 0.5), (m, 1.6)],
-           relief_tint=(190, 178, 150), tint_amt=0.65, seed=71, contrast=1.15)
-if 'c' in which:
-    # warm white pearl, overlapping trio forming one composition
-    bg = canvas()
-    mesh_blob(bg, 900, 1150, 700, 520, 14, 5)
-    m = canvas()
-    lace_mandala(m, 900, 1000, 640, 0)
-    lace_mandala(m, 250, 380, 420, 1)
-    lace_mandala(m, 1600, 1900, 460, 1)
-    render(OUT + '08_ornament_perlova.jpg', (212, 206, 194), [(bg, 0.55), (m, 1.5)],
-           relief_tint=(236, 232, 222), tint_amt=0.4, seed=81, contrast=0.95)
+    if 'a' in which:
+        # natural grey like the original, big lace mandala off the top-right, medium lower-left, mesh patches
+        bg = canvas()
+        mesh_blob(bg, 700, 900, 520, 380, 15, 1)
+        mesh_blob(bg, 1300, 1850, 420, 300, 15, 2)
+        m = canvas()
+        lace_mandala(m, 1350, 420, 760, 0)
+        lace_mandala(m, 330, 1500, 520, 1)
+        lace_mandala(m, 1180, 1700, 300, 0)
+        render(OUT + '06_ornament_sedobezova.jpg', (168, 160, 146), [(bg, 0.55), (m, 1.5)],
+               relief_tint=(206, 198, 182), tint_amt=0.55, seed=61)
+    if 'b' in which:
+        # graphite + champagne relief over vertical comb stripes, like inspiration photo 2
+        st = canvas(); stripes(st, 0, 0, PW, PH, 10, 9)
+        m = canvas()
+        lace_mandala(m, 560, 1650, 820, 1)
+        lace_mandala(m, 1650, 300, 560, 0)
+        branch(m, [(1000, 1150), (1350, 800), (1900, 700)], 12, leaves=12, scale=1.1)
+        branch(m, [(250, 700), (500, 450), (950, 380)], 13, leaves=9, scale=0.9)
+        render(OUT + '07_ornament_grafit_sampan.jpg', (104, 101, 98), [(st, 0.5), (m, 1.6)],
+               relief_tint=(190, 178, 150), tint_amt=0.65, seed=71, contrast=1.15)
+    if 'c' in which:
+        # warm white pearl, overlapping trio forming one composition
+        bg = canvas()
+        mesh_blob(bg, 900, 1150, 700, 520, 14, 5)
+        m = canvas()
+        lace_mandala(m, 900, 1000, 640, 0)
+        lace_mandala(m, 250, 380, 420, 1)
+        lace_mandala(m, 1600, 1900, 460, 1)
+        render(OUT + '08_ornament_perlova.jpg', (212, 206, 194), [(bg, 0.55), (m, 1.5)],
+               relief_tint=(236, 232, 222), tint_amt=0.4, seed=81, contrast=0.95)
